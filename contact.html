@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Darkgrid Automation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        :root {
+            --dark-color: #000000;
+            --light-color: #333333;
+            --teal-accent: #20c9b6;
+            --teal-dark: #1a9b8a;
+            --bg-dark: #0a0a0a;
+            --bg-light: #1a1a1a;
+            --text-light: #e0e0e0;
+            --text-muted: #999999;
+            --border-radius: 10px;
+            --section-padding: 6rem 10%;
+            --box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-top: 90px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--bg-dark);
+            padding: 1.25rem 10%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid var(--light-color);
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            padding: 0.75rem 10%;
+            backdrop-filter: blur(10px);
+            background-color: rgba(10,10,10,0.9);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-img {
+            height: 2.8rem;
+            width: auto;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+         .logo-dark {
+            color: var(--teal-accent);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        .logo-light {
+            color: var(--teal-accent);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--teal-accent);
+        }
+
+        /* Button Styles */
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background-color: var(--teal-accent);
+            color: var(--bg-dark);
+            border-radius: 2rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--teal-dark);
+            transform: translateY(-3px);
+            box-shadow: var(--box-shadow);
+        }
+
+        /* Contact Section Styles */
+        .contact-hero {
+            background: linear-gradient(135deg, rgba(10,10,10,0.95), rgba(32,201,182,0.15)), 
+                        url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') center/cover;
+            text-align: center;
+            padding: 8rem 0;
+            position: relative;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, var(--teal-accent), #2dd4bf);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            padding: var(--section-padding);
+        }
+
+        .contact-info {
+            background-color: var(--bg-light);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            border: 1px solid var(--light-color);
+        }
+
+        .contact-info h3 {
+            color: var(--teal-accent);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .contact-method {
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-method h4 {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+        }
+
+        .contact-method i {
+            color: var(--teal-accent);
+            font-size: 1.2rem;
+        }
+
+        .contact-method p {
+            color: var(--text-muted);
+            padding-left: 2rem;
+        }
+
+        .contact-form {
+            background-color: var(--bg-light);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            border: 1px solid var(--light-color);
+        }
+
+        .contact-form h3 {
+            color: var(--teal-accent);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background-color: var(--bg-dark);
+            border: 1px solid var(--light-color);
+            border-radius: var(--border-radius);
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--teal-accent);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer Styles */
+        footer {
+            background-color: var(--bg-dark);
+            border-top: 1px solid var(--light-color);
+            padding: 3rem 10%;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-logo {
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-logo .logo-text {
+            line-height: 1.2;
+        }
+
+        .footer-logo .logo-dark {
+            font-size: 1.8rem;
+        }
+
+        .footer-logo .logo-light {
+            font-size: 1.1rem;
+        }
+
+        .footer-description {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-column h3 {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--teal-accent);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--light-color);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .copyright {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .legal-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .legal-links a {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .legal-links a:hover {
+            color: var(--teal-accent);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            :root {
+                --section-padding: 5rem 8%;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            :root {
+                --section-padding: 5rem 7%;
+            }
+            
+            .hero-title {
+                font-size: 3rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+                row-gap: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --section-padding: 4rem 5%;
+            }
+            
+            body {
+                padding-top: 70px;
+            }
+
+            header {
+                padding: 1rem 5%;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            nav {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: var(--bg-dark);
+                flex-direction: column;
+                align-items: center;
+                gap: 1.5rem;
+                padding: 2rem 0;
+                border-bottom: 1px solid var(--light-color);
+                transform: translateY(-150%);
+                transition: transform 0.3s ease-in-out;
+                z-index: 999;
+            }
+
+            nav.active {
+                transform: translateY(0);
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .footer-column {
+                margin-bottom: 1.5rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            :root {
+                --section-padding: 3rem 5%;
+            }
+            
+            body {
+                padding-top: 60px;
+            }
+
+            header {
+                padding: 0.75rem 5%;
+            }
+
+            .logo-img {
+                height: 2.2rem;
+            }
+
+            .logo-dark {
+                font-size: 1.2rem;
+            }
+
+            .logo-light {
+                font-size: 0.7rem;
+            }
+
+            .contact-hero {
+                padding: 6rem 0;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+                margin-bottom: 1rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .btn {
+                padding: 0.7rem 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .contact-info, .contact-form {
+                padding: 1.5rem;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+
+            .legal-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .logo-container {
+                gap: 0.5rem;
+            }
+
+            .logo-text {
+                line-height: 1;
+            }
+
+            .logo-dark {
+                font-size: 1rem;
+            }
+
+            .logo-light {
+                font-size: 0.6rem;
+            }
+
+            .hero-title {
+                font-size: 1.8rem;
+            }
+
+            .hero-subtitle {
+                font-size: 0.9rem;
+            }
+
+            .contact-method h4 {
+                font-size: 0.9rem;
+            }
+
+            .contact-method p {
+                font-size: 0.85rem;
+                padding-left: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <img src="darkgrid-logo.png" alt="Darkgrid Automation Logo" class="logo-img">
+            <div class="logo-text">
+              <span class="logo-dark" style="color:rgb(26, 155, 138);">DARKGRID</span>
+                <span class="logo-light" style="color: white;">AUTOMATION</span>
+           
+            </div>
+        </div>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <nav id="mainNav">
+            <a href="index.html">Home</a>
+            <a href="product.html">Products</a>
+            <a href="features.html">Features</a>
+            <a href="performance.html">Performance</a>
+            <a href="about.html">About</a>
+            <a href="contact.html" class="active">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Contact Hero Section -->
+    <section class="contact-hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Contact Our Team</h1>
+            <p class="hero-subtitle">Get in touch with our experts to learn how Darkgrid Automation can transform your trading strategy</p>
+            <a href="#contact-form" class="btn">Send Us a Message</a>
+        </div>
+    </section>
+
+    <!-- Contact Content -->
+    <section class="contact-container">
+        <div class="contact-info">
+            <h3>Get In Touch</h3>
+            
+            <div class="contact-method">
+                <h4><i class="fas fa-envelope"></i> Email</h4>
+                <p>support@darkgridautomation.com</p>
+                <p>sales@darkgridautomation.com</p>
+            </div>
+            
+            <div class="contact-method">
+                <h4><i class="fas fa-phone-alt"></i> Phone</h4>
+                <p>+1 (555) 123-4567 (Sales)</p>
+                <p>+1 (555) 987-6543 (Support)</p>
+            </div>
+            
+            <div class="contact-method">
+                <h4><i class="fas fa-map-marker-alt"></i> Headquarters</h4>
+                <p>350 5th Avenue, 58th Floor</p>
+                <p>New York, NY 10118</p>
+                <p>United States</p>
+            </div>
+            
+            <div class="contact-method">
+                <h4><i class="fas fa-clock"></i> Support Hours</h4>
+                <p>Monday - Friday: 9:00 AM - 9:00 PM EST</p>
+                <p>Saturday: 10:00 AM - 6:00 PM EST</p>
+                <p>24/7 Emergency Trading Support</p>
+            </div>
+        </div>
+        
+        <div class="contact-form" id="contact-form">
+            <h3>Send Us a Message</h3>
+            <form action="https://formspree.io/f/meozlezn" method="POST">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <select id="subject" name="subject" required>
+                        <option value="" disabled selected>Select a topic</option>
+                        <option value="sales">Sales Inquiry</option>
+                        <option value="support">Technical Support</option>
+                        <option value="partnership">Partnership Opportunities</option>
+                        <option value="press">Press Inquiry</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Your Message</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+                
+                <input type="hidden" name="_next" value="https://yourdomain.com/thank-you.html">
+                <input type="hidden" name="_subject" value="New Contact Form Submission - Darkgrid Automation">
+                <input type="text" name="_gotcha" style="display:none">
+                
+                <button type="submit" class="btn">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <div class="footer-logo">
+                    <div class="logo-text">
+                        <span class="logo-dark">DARKGRID</span>
+                        <span class="logo-light">AUTOMATION</span>
+                    </div>
+                </div>
+                <p class="footer-description">Algorithmic trading solutions for modern markets. Institutional-grade technology for retail traders.</p>
+            </div>
+            
+            <div>
+                <h3>Products</h3>
+                <ul class="footer-links">
+                    <li><a href="#">GridMaster Pro</a></li>
+                    <li><a href="#">NightScalper</a></li>
+                    <li><a href="#">Market Sentinel</a></li>
+                    <li><a href="#">Arbitrage Pro</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h3>Resources</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Documentation</a></li>
+                    <li><a href="#">API Reference</a></li>
+                    <li><a href="#">Tutorials</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h3>Company</h3>
+                <ul class="footer-links">
+                 <li><a href="about.html">About Us</a></li>
+                    <li><a href="careers.html">Careers</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="legal.html">Legal</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p class="copyright">© 2024 Darkgrid Automation. All rights reserved.</p>
+            <div class="legal-links">
+              <a href="privacy-policy.html">Privacy Policy</a>
+                <a href="terms of service.html">Terms of Service</a>
+                <a href="cookie policy.html">Cookie Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+
+        mobileMenuBtn.addEventListener('click', function() {
+            mainNav.classList.toggle('active');
+            const icon = this.querySelector('i');
+            if (mainNav.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Close menu when clicking on a link
+        const navLinks = document.querySelectorAll('nav a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                if (mainNav.classList.contains('active')) {
+                    mainNav.classList.remove('active');
+                    const icon = mobileMenuBtn.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

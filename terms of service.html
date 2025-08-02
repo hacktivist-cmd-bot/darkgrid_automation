@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <title>Darkgrid Automation - Terms of Service</title>
+    <style>
+        /* Base Styles (Mobile First) */
+        :root {
+            --bg-dark: #121212;
+            --bg-darker: #0a0a0a;
+            --text-light: #f5f5f5;
+            --text-muted: #aaaaaa;
+            --teal-accent: #20c9b6;
+            --teal-dark: rgb(26, 155, 138);
+            --red-accent: #e63946;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-top: 70px;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--bg-darker);
+            padding: 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid #333;
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            padding: 0.8rem 1rem;
+            backdrop-filter: blur(10px);
+            background-color: rgba(10, 10, 10, 0.95);
+            justify-content: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: absolute;
+            left: 1.5rem;
+        }
+
+        .logo-img {
+            height: 40px;
+            width: auto;
+            transition: var(--transition);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .logo-dark {
+            color: var(--teal-accent);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .logo-light {
+            color: var(--text-light);
+            font-size: 0.8rem;
+        }
+
+        /* Mobile Menu Button */
+        .mobile-menu-btn {
+            display: block;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 1001;
+            position: absolute;
+            right: 1rem;
+        }
+
+        nav {
+            display: none;
+            flex-direction: column;
+            position: fixed;
+            top: 70px;
+            left: 0;
+            width: 100%;
+            background-color: var(--bg-darker);
+            padding: 1rem;
+            border-bottom: 1px solid #333;
+            transform: translateY(-150%);
+            transition: transform 0.3s ease-in-out;
+            z-index: 999;
+        }
+
+        nav.active {
+            display: flex;
+            transform: translateY(0);
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #333;
+            transition: var(--transition);
+        }
+
+        nav a.active {
+            color: var(--teal-accent);
+            font-weight: 600;
+        }
+
+        /* Policy Content */
+        .policy-container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .policy-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .policy-header h1 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--teal-accent);
+        }
+
+        .policy-header p {
+            color: var(--text-muted);
+        }
+
+        .policy-content {
+            background-color: var(--bg-darker);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            border: 1px solid #333;
+        }
+
+        .policy-section {
+            margin-bottom: 2rem;
+        }
+
+        .policy-section h2 {
+            color: var(--teal-accent);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .policy-section h3 {
+            color: var(--text-light);
+            margin: 1.5rem 0 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        .policy-section p {
+            margin-bottom: 1rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        .policy-section ul {
+            margin: 1rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .policy-section li {
+            color: var(--text-muted);
+            margin-bottom: 0.8rem;
+            line-height: 1.6;
+        }
+
+        .last-updated {
+            text-align: center;
+            margin-top: 2rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--bg-darker);
+            padding: 3rem 1rem;
+            border-top: 1px solid #333;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .footer-logo .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-logo p {
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer-social a {
+            color: var(--text-light);
+            font-size: 1.2rem;
+            transition: color 0.3s;
+            padding: 0.5rem;
+        }
+
+        .footer-social a:hover {
+            color: var(--teal-accent);
+        }
+
+        .footer-links h4 {
+            color: var(--teal-accent);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+            display: block;
+            padding: 0.3rem 0;
+        }
+
+        .footer-links a:hover {
+            color: var(--teal-accent);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #333;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-bottom-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+            padding: 0.3rem 0;
+        }
+
+        .footer-bottom-links a:hover {
+            color: var(--teal-accent);
+        }
+
+        /* Responsive Design */
+        @media (min-width: 576px) {
+            body {
+                padding-top: 80px;
+            }
+
+            header {
+                padding: 1rem 1.5rem;
+            }
+
+            .logo-img {
+                height: 45px;
+            }
+
+            .logo-dark {
+                font-size: 1.3rem;
+            }
+
+            .logo-light {
+                font-size: 0.85rem;
+            }
+
+            .policy-container {
+                margin: 3rem auto;
+            }
+
+            .policy-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 768px) {
+            .mobile-menu-btn {
+                display: none;
+            }
+
+            nav {
+                display: flex;
+                position: static;
+                flex-direction: row;
+                width: auto;
+                background-color: transparent;
+                padding: 0;
+                border-bottom: none;
+                transform: none;
+                margin: 0 auto;
+            }
+
+            nav a {
+                padding: 0.5rem 1rem;
+                border-bottom: none;
+                font-size: 0.9rem;
+            }
+
+            .policy-content {
+                padding: 3rem;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .footer-content {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .footer-content {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header id="mainHeader">
+        <div class="logo-container">
+            <img src="darkgrid-logo.png" alt="Darkgrid Automation Logo" class="logo-img">
+            <div class="logo-text">
+                <span class="logo-dark">DARKGRID</span>
+                <span class="logo-light">AUTOMATION</span>
+            </div>
+        </div>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <nav id="mainNav">
+            <a href="index.html">Home</a>
+            <a href="product.html">Products</a>
+            <a href="features.html">Features</a>
+            <a href="performance.html">Performance</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Policy Content -->
+    <main class="policy-container">
+        <div class="policy-header">
+            <h1>Terms of Service</h1>
+            <p>Last updated: May 15, 2024</p>
+        </div>
+
+        <div class="policy-content">
+            <div class="policy-section">
+                <p>Welcome to Darkgrid Automation. These Terms of Service ("Terms") govern your access to and use of our website, products, and services ("Services"). By accessing or using our Services, you agree to be bound by these Terms.</p>
+            </div>
+
+            <div class="policy-section">
+                <h2>1. Account Registration</h2>
+                <p>To access certain features of our Services, you may need to create an account. You agree to:</p>
+                <ul>
+                    <li>Provide accurate, current, and complete information during registration</li>
+                    <li>Maintain and promptly update your account information</li>
+                    <li>Maintain the security of your account credentials</li>
+                    <li>Be responsible for all activities that occur under your account</li>
+                    <li>Immediately notify us of any unauthorized use of your account</li>
+                </ul>
+            </div>
+
+            <div class="policy-section">
+                <h2>2. Purchases and Payments</h2>
+                <p>When you make a purchase through our Services:</p>
+                <ul>
+                    <li>You agree to pay all charges at the prices then in effect</li>
+                    <li>We may correct any pricing errors even if we've already requested or received payment</li>
+                    <li>All payments are processed through our third-party payment processor</li>
+                    <li>You authorize us to charge your chosen payment method for all purchases</li>
+                </ul>
+                <h3>Refund Policy</h3>
+                <p>We offer a 30-day money-back guarantee for our trading bots if they don't perform as described in their documentation. To request a refund, please contact our support team.</p>
+            </div>
+
+            <div class="policy-section">
+                <h2>3. License and Use Restrictions</h2>
+                <p>Subject to your compliance with these Terms, we grant you a limited, non-exclusive, non-transferable license to use our software products for your personal or business use.</p>
+                <p>You agree not to:</p>
+                <ul>
+                    <li>Copy, modify, or create derivative works of our software</li>
+                    <li>Reverse engineer, decompile, or disassemble our software</li>
+                    <li>Remove any proprietary notices or labels</li>
+                    <li>Resell, distribute, or sublicense our software without our prior written consent</li>
+                    <li>Use our software for any illegal purpose or in violation of any laws</li>
+                </ul>
+            </div>
+
+            <div class="policy-section">
+                <h2>4. Risk Disclosure</h2>
+                <p>Trading financial instruments carries a high level of risk and may not be suitable for all investors. You acknowledge that:</p>
+                <ul>
+                    <li>Past performance is not indicative of future results</li>
+                    <li>Our trading bots do not guarantee profits or prevent losses</li>
+                    <li>You are solely responsible for any trading decisions made using our software</li>
+                    <li>You should carefully consider your investment objectives and risk tolerance before using our products</li>
+                </ul>
+            </div>
+
+            <div class="policy-section">
+                <h2>5. Intellectual Property</h2>
+                <p>All content included in our Services, including text, graphics, logos, images, software, and any other materials, is our property or the property of our licensors and is protected by copyright and other intellectual property laws.</p>
+            </div>
+
+            <div class="policy-section">
+                <h2>6. User Content</h2>
+                <p>If you submit any content to our Services (such as reviews or comments), you grant us a worldwide, non-exclusive, royalty-free license to use, reproduce, modify, and display such content in connection with our Services.</p>
+                <p>You represent that you own or have the necessary rights to any content you submit.</p>
+            </div>
+
+            <div class="policy-section">
+                <h2>7. Termination</h2>
+                <p>We may terminate or suspend your access to our Services immediately, without prior notice or liability, for any reason, including if you breach these Terms.</p>
+                <p>Upon termination, your right to use our Services will immediately cease.</p>
+            </div>
+
+            <div class="policy-section">
+                <h2>8. Disclaimer of Warranties</h2>
+                <p>Our Services are provided "as is" and "as available" without warranties of any kind, either express or implied. We do not warrant that:</p>
+                <ul>
+                    <li>Our Services will be uninterrupted or error-free</li>
+                    <li>Defects will be corrected</li>
+                    <li>Our Services or the servers that make them available are free of viruses or other harmful components</li>
+                </ul>
+            </div>
+
+            <div class="policy-section">
+                <h2>9. Limitation of Liability</h2>
+                <p>To the maximum extent permitted by law, we shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of profits or revenues, whether incurred directly or indirectly, or any loss of data, use, goodwill, or other intangible losses resulting from:</p>
+                <ul>
+                    <li>Your use or inability to use our Services</li>
+                    <li>Any unauthorized access to or use of our servers and/or any personal information stored therein</li>
+                    <li>Any interruption or cessation of transmission to or from our Services</li>
+                    <li>Any bugs, viruses, or the like that may be transmitted to or through our Services</li>
+                    <li>Any errors or omissions in any content or for any loss or damage incurred as a result of the use of any content posted, emailed, transmitted, or otherwise made available through our Services</li>
+                </ul>
+            </div>
+
+            <div class="policy-section">
+                <h2>10. Governing Law</h2>
+                <p>These Terms shall be governed by and construed in accordance with the laws of Nigeria, without regard to its conflict of law provisions.</p>
+            </div>
+
+            <div class="policy-section">
+                <h2>11. Changes to Terms</h2>
+                <p>We reserve the right to modify these Terms at any time. We will notify you of any changes by posting the new Terms on this page and updating the "Last updated" date.</p>
+                <p>Your continued use of our Services after any changes constitutes your acceptance of the new Terms.</p>
+            </div>
+
+            <div class="policy-section">
+                <h2>12. Contact Us</h2>
+                <p>If you have any questions about these Terms, please contact us:</p>
+                <ul>
+                    <li>By email: legal@darkgridautomation.com</li>
+                    <li>By visiting our contact page</li>
+                    <li>By mail: Darkgrid Automation, 123 Tech Street, Lagos, Nigeria</li>
+                </ul>
+            </div>
+
+            <div class="last-updated">
+                <p>These Terms of Service were last updated on May 15, 2024.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <div class="logo-container">
+                    <img src="darkgrid-logo.png" alt="Darkgrid Automation Logo" class="logo-img">
+                    <div class="logo-text">
+                        <span class="logo-dark">DARKGRID</span>
+                        <span class="logo-light">AUTOMATION</span>
+                    </div>
+                </div>
+                <p>Algorithmic trading solutions for modern markets. Institutional-grade technology for retail traders.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Products</h4>
+                <ul>
+                    <li><a href="#">GridMaster Pro</a></li>
+                    <li><a href="#">NightScalper</a></li>
+                    <li><a href="#">Market Sentinel</a></li>
+                    <li><a href="#">Arbitrage Pro</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#">Documentation</a></li>
+                    <li><a href="#">API Reference</a></li>
+                    <li><a href="#">Tutorials</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Legal</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 Darkgrid Automation. All rights reserved.</p>
+            <div class="footer-bottom-links">
+                 <a href="privacy-policy.html">Privacy Policy</a>
+                <a href="terms of service.html">Terms of Service</a>
+                <a href="cookie policy.html">Cookie Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+            mobileMenuBtn.innerHTML = mainNav.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                mainNav.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // Header scroll effect
+        const mainHeader = document.getElementById('mainHeader');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                mainHeader.classList.add('scrolled');
+            } else {
+                mainHeader.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>

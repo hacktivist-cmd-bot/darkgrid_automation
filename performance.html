@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Darkgrid Automation - Performance Metrics</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chart.js@3.7.1/dist/chart.min.css">
+    <style>
+        :root {
+            --dark-color: #000000;
+            --light-color: #333333;
+            --teal-accent: #20c9b6;
+            --teal-dark: #1a9b8a;
+            --bg-dark: #0a0a0a;
+            --bg-light: #1a1a1a;
+            --text-light: #e0e0e0;
+            --text-muted: #999999;
+            --border-radius: 10px;
+            --section-padding: 6rem 10%;
+            --box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-top: 90px;
+        }
+
+        header {
+            background-color: var(--bg-dark);
+            padding: 1.25rem 10%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid var(--light-color);
+            transition: var(--transition);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-img {
+            height: 2.8rem;
+            width: auto;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .logo-dark {
+            color: rgb(26, 155, 138);
+            font-weight: 700;
+            font-size: 1.5rem;
+            letter-spacing: -0.5px;
+            text-shadow: 0 0 5px rgba(255,255,255,0.1);
+        }
+
+        .logo-light {
+            color: white;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--teal-accent);
+        }
+
+        nav a.active::after {
+            display: none;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background-color: var(--teal-accent);
+            color: var(--bg-dark);
+            border-radius: 2rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--teal-dark);
+            transform: translateY(-3px);
+            box-shadow: var(--box-shadow);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--teal-accent);
+            color: var(--teal-accent);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--teal-accent);
+            color: var(--bg-dark);
+        }
+
+        section {
+            padding: var(--section-padding);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-title span {
+            color: var(--teal-accent);
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        /* Performance Hero */
+        .performance-hero {
+            background: linear-gradient(135deg, rgba(10,10,10,0.95), rgba(32,201,182,0.15)), 
+                        url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') center/cover;
+            text-align: center;
+            padding: 8rem 0;
+            position: relative;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, var(--teal-accent), #2dd4bf);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        /* Performance Dashboard */
+        .dashboard {
+            background-color: var(--bg-light);
+            border-radius: var(--border-radius);
+            padding: 3rem;
+            margin-top: 3rem;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .timeframe-selector {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .timeframe-btn {
+            padding: 0.5rem 1.5rem;
+            background-color: var(--bg-dark);
+            border: 1px solid var(--light-color);
+            border-radius: var(--border-radius);
+            color: var(--text-light);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .timeframe-btn.active {
+            background-color: var(--teal-accent);
+            color: var(--bg-dark);
+            border-color: var(--teal-accent);
+        }
+
+        .chart-container {
+            height: 400px;
+            margin-bottom: 3rem;
+        }
+
+        /* Performance Metrics Grid */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .metric-card {
+            background-color: var(--bg-dark);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            border: 1px solid var(--light-color);
+            transition: var(--transition);
+        }
+
+        .metric-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--teal-accent);
+        }
+
+        .metric-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .metric-title {
+            font-size: 1.1rem;
+            color: var(--teal-accent);
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-change {
+            display: flex;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+
+        .metric-change.positive {
+            color: #4ade80;
+        }
+
+        .metric-change.negative {
+            color: #f87171;
+        }
+
+        /* Bot Performance Tables */
+        .bot-tables {
+            margin-top: 4rem;
+        }
+
+        .bot-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 3rem;
+        }
+
+        .bot-table th {
+            background-color: var(--bg-dark);
+            color: var(--teal-accent);
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 2px solid var(--teal-accent);
+        }
+
+        .bot-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--light-color);
+        }
+
+        .bot-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .bot-table tr:hover td {
+            background-color: rgba(32, 201, 182, 0.05);
+        }
+
+        .bot-name {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .bot-icon {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(32, 201, 182, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--teal-accent);
+        }
+
+        .performance-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 2rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .badge-positive {
+            background-color: rgba(74, 222, 128, 0.1);
+            color: #4ade80;
+        }
+
+        .badge-negative {
+            background-color: rgba(248, 113, 113, 0.1);
+            color: #f87171;
+        }
+
+        .badge-neutral {
+            background-color: rgba(156, 163, 175, 0.1);
+            color: #9ca3af;
+        }
+
+        /* New Performance Comparison Section */
+        .performance-compare {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .comparison-card {
+            background-color: var(--bg-light);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            border: 1px solid var(--light-color);
+        }
+
+        /* Strategy Health Indicators */
+        .strategy-health {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .health-card {
+            background-color: var(--bg-dark);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            border: 1px solid var(--light-color);
+        }
+
+        .health-meter {
+            height: 8px;
+            background-color: var(--bg-light);
+            border-radius: 4px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+
+        .health-progress {
+            height: 100%;
+            border-radius: 4px;
+        }
+
+        .health-good {
+            background-color: #4ade80;
+        }
+
+        .health-warning {
+            background-color: #fbbf24;
+        }
+
+        .health-critical {
+            background-color: #f87171;
+        }
+
+        /* Footer Styles */
+        footer {
+            background-color: var(--bg-dark);
+            border-top: 1px solid var(--light-color);
+            padding: 3rem 10%;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-logo {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .footer-logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .footer-logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .footer-logo-dark {
+            color: var(--dark-color);
+            font-weight: 700;
+            font-size: 1.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .footer-logo-light {
+            color: var(--light-color);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .footer-description {
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .footer-social a {
+            color: var(--text-light);
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .footer-social a:hover {
+            color: var(--teal-accent);
+        }
+
+        .footer-links h3 {
+            color: var(--teal-accent);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--teal-accent);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--light-color);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-copyright {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .footer-legal {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-legal a {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-legal a:hover {
+            color: var(--teal-accent);
+        }
+
+        /* Mobile Menu Button */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            :root {
+                --section-padding: 5rem 8%;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            :root {
+                --section-padding: 5rem 7%;
+            }
+            
+            .performance-compare {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --section-padding: 4rem 5%;
+            }
+            
+            body {
+                padding-top: 70px;
+            }
+
+            header {
+                padding: 1rem 5%;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .timeframe-selector {
+                width: 100%;
+                overflow-x: auto;
+                padding-bottom: 0.5rem;
+            }
+            
+            .bot-table {
+                display: block;
+                overflow-x: auto;
+            }
+
+            nav {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: var(--bg-dark);
+                flex-direction: column;
+                align-items: center;
+                gap: 1.5rem;
+                padding: 2rem 0;
+                border-bottom: 1px solid var(--light-color);
+                transform: translateY(-150%);
+                transition: transform 0.3s ease-in-out;
+                z-index: 999;
+            }
+            
+            nav.active {
+                transform: translateY(0);
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .highlight-cards {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem !important;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            :root {
+                --section-padding: 3rem 5%;
+            }
+            
+            body {
+                padding-top: 60px;
+            }
+
+            header {
+                padding: 0.75rem 5%;
+            }
+
+            .logo-img {
+                height: 2.2rem;
+            }
+
+            .logo-dark {
+                font-size: 1.2rem;
+            }
+
+            .logo-light {
+                font-size: 0.7rem;
+            }
+
+            .performance-hero {
+                padding: 6rem 0;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+                margin-bottom: 1rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .dashboard {
+                padding: 1.5rem;
+            }
+
+            .btn {
+                padding: 0.7rem 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .section-subtitle {
+                font-size: 1rem;
+            }
+
+            .metric-card {
+                padding: 1.5rem;
+            }
+
+            .metric-value {
+                font-size: 1.5rem;
+            }
+
+            .comparison-card {
+                padding: 1.5rem;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+
+            .footer-legal {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .logo-container {
+                gap: 0.5rem;
+            }
+
+            .logo-text {
+                line-height: 1;
+            }
+
+            .logo-dark {
+                font-size: 1rem;
+            }
+
+            .logo-light {
+                font-size: 0.6rem;
+            }
+
+            .hero-title {
+                font-size: 1.8rem;
+            }
+
+            .hero-subtitle {
+                font-size: 0.9rem;
+            }
+
+            .metric-card {
+                padding: 1rem;
+            }
+
+            .metric-title {
+                font-size: 1rem;
+            }
+
+            .health-card h3 {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo-container">
+            <img src="darkgrid-logo.png" alt="Darkgrid Automation Logo" class="logo-img">
+            <div class="logo-text">
+                <span class="logo-dark">DARKGRID</span>
+                <span class="logo-light">AUTOMATION</span>
+            </div>
+        </div>
+        
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <nav id="mainNav">
+            <a href="index.html">Home</a>
+            <a href="product.html">Products</a>
+            <a href="features.html">Features</a>
+            <a href="performance.html" class="active">Performance</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="performance-hero">
+            <div class="hero-content">
+                <h1 class="hero-title">Quantifiable Results</h1>
+                <p class="hero-subtitle">Real performance metrics from our live trading systems</p>
+                <div class="highlight-cards">
+                    <div style="background-color: rgba(32, 201, 182, 0.1); padding: 1.5rem; border-radius: var(--border-radius); text-align: center; min-width: 150px;">
+                        <div style="font-size: 2rem; font-weight: 700; color: var(--teal-accent);">99.8%</div>
+                        <div style="color: var(--text-muted);">Uptime</div>
+                    </div>
+                    <div style="background-color: rgba(32, 201, 182, 0.1); padding: 1.5rem; border-radius: var(--border-radius); text-align: center; min-width: 150px;">
+                        <div style="font-size: 2rem; font-weight: 700; color: var(--teal-accent);">1:2</div>
+                        <div style="color: var(--text-muted);">Risk Ratio</div>
+                    </div>
+                    <div style="background-color: rgba(32, 201, 182, 0.1); padding: 1.5rem; border-radius: var(--border-radius); text-align: center; min-width: 150px;">
+                        <div style="font-size: 2rem; font-weight: 700; color: var(--teal-accent);">24/7</div>
+                        <div style="color: var(--text-muted);">Monitoring</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Performance Dashboard -->
+        <section>
+            <div class="section-header">
+                <h2 class="section-title">System <span>Performance</span></h2>
+                <p class="section-subtitle">Aggregated metrics across all trading bots</p>
+            </div>
+            
+            <div class="dashboard">
+                <div class="dashboard-header">
+                    <h3>Portfolio Growth</h3>
+                    <div class="timeframe-selector">
+                        <button class="timeframe-btn active" data-timeframe="1m">1M</button>
+                        <button class="timeframe-btn" data-timeframe="3m">3M</button>
+                        <button class="timeframe-btn" data-timeframe="6m">6M</button>
+                        <button class="timeframe-btn" data-timeframe="1y">1Y</button>
+                        <button class="timeframe-btn" data-timeframe="all">ALL</button>
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <canvas id="performanceChart"></canvas>
+                </div>
+                
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <div class="metric-title">Total Return</div>
+                            <div class="metric-change positive">
+                                <i class="fas fa-arrow-up"></i> 24.7%
+                            </div>
+                        </div>
+                        <div class="metric-value">+₦2,470,000</div>
+                        <div>On ₦10M capital</div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <div class="metric-title">Win Rate</div>
+                            <div class="metric-change positive">
+                                <i class="fas fa-arrow-up"></i> 2.3%
+                            </div>
+                        </div>
+                        <div class="metric-value">94.2%</div>
+                        <div>Profitable trades</div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <div class="metric-title">Max Drawdown</div>
+                            <div class="metric-change negative">
+                                <i class="fas fa-arrow-down"></i> 0.8%
+                            </div>
+                        </div>
+                        <div class="metric-value">8.2%</div>
+                        <div>Peak-to-trough decline</div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <div class="metric-title">Sharpe Ratio</div>
+                            <div class="metric-change neutral">
+                                <i class="fas fa-equals"></i> 0.1
+                            </div>
+                        </div>
+                        <div class="metric-value">3.1</div>
+                        <div>Risk-adjusted returns</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Performance Comparison Section -->
+        <section>
+            <div class="section-header">
+                <h2 class="section-title">Performance <span>Comparison</span></h2>
+                <p class="section-subtitle">See how our bots compare to traditional trading methods</p>
+            </div>
+            
+            <div class="performance-compare">
+                <div class="comparison-card">
+                    <h3>Darkgrid Bots vs. Market Benchmarks</h3>
+                    <div class="chart-container" style="height: 300px;">
+                        <canvas id="benchmarkChart"></canvas>
+                    </div>
+                </div>
+                <div class="comparison-card">
+                    <h3>Strategy Correlation Matrix</h3>
+                    <div class="chart-container" style="height: 300px;">
+                        <canvas id="correlationChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bot Performance Tables -->
+        <section class="bot-tables">
+            <div class="section-header">
+                <h2 class="section-title">Bot <span>Performance</span></h2>
+                <p class="section-subtitle">Detailed metrics for each trading strategy</p>
+            </div>
+            
+            <div class="dashboard">
+                <h3>Monthly Returns</h3>
+                <table class="bot-table">
+                    <thead>
+                        <tr>
+                            <th>Bot</th>
+                            <th>Jan</th>
+                            <th>Feb</th>
+                            <th>Mar</th>
+                            <th>Apr</th>
+                            <th>May</th>
+                            <th>Jun</th>
+                            <th>YTD</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="bot-name">
+                                    <div class="bot-icon">
+                                        <i class="fas fa-robot"></i>
+                                    </div>
+                                    <div>GridMaster Pro</div>
+                                </div>
+                            </td>
+                            <td><span class="performance-badge badge-positive">+7.4%</span></td>
+                            <td><span class="performance-badge badge-positive">+5.2%</span></td>
+                            <td><span class="performance-badge badge-negative">-2.1%</span></td>
+                            <td><span class="performance-badge badge-positive">+8.3%</span></td>
+                            <td><span class="performance-badge badge-positive">+6.7%</span></td>
+                            <td><span class="performance-badge badge-positive">+9.1%</span></td>
+                            <td><span class="performance-badge badge-positive">+34.6%</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="bot-name">
+                                    <div class="bot-icon">
+                                        <i class="fas fa-bolt"></i>
+                                    </div>
+                                    <div>NightScalper</div>
+                                </div>
+                            </td>
+                            <td><span class="performance-badge badge-positive">+12.1%</span></td>
+                            <td><span class="performance-badge badge-positive">+15.3%</span></td>
+                            <td><span class="performance-badge badge-negative">-8.7%</span></td>
+                            <td><span class="performance-badge badge-positive">+18.2%</span></td>
+                            <td><span class="performance-badge badge-negative">-5.4%</span></td>
+                            <td><span class="performance-badge badge-positive">+22.5%</span></td>
+                            <td><span class="performance-badge badge-positive">+53.0%</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="bot-name">
+                                    <div class="bot-icon">
+                                        <i class="fas fa-shield-alt"></i>
+                                    </div>
+                                    <div>Market Sentinel</div>
+                                </div>
+                            </td>
+                            <td><span class="performance-badge badge-positive">+5.8%</span></td>
+                            <td><span class="performance-badge badge-positive">+4.3%</span></td>
+                            <td><span class="performance-badge badge-positive">+3.9%</span></td>
+                            <td><span class="performance-badge badge-positive">+6.2%</span></td>
+                            <td><span class="performance-badge badge-positive">+5.1%</span></td>
+                            <td><span class="performance-badge badge-positive">+7.4%</span></td>
+                            <td><span class="performance-badge badge-positive">+32.7%</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="bot-name">
+                                    <div class="bot-icon">
+                                        <i class="fas fa-exchange-alt"></i>
+                                    </div>
+                                    <div>Arbitrage Pro</div>
+                                </div>
+                            </td>
+                            <td><span class="performance-badge badge-positive">+9.4%</span></td>
+                            <td><span class="performance-badge badge-positive">+8.7%</span></td>
+                            <td><span class="performance-badge badge-positive">+7.9%</span></td>
+                            <td><span class="performance-badge badge-positive">+10.2%</span></td>
+                            <td><span class="performance-badge badge-positive">+8.5%</span></td>
+                            <td><span class="performance-badge badge-positive">+11.3%</span></td>
+                            <td><span class="performance-badge badge-positive">+56.0%</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3>Risk Metrics</h3>
+                <table class="bot-table">
+                    <thead>
+                        <tr>
+                            <th>Bot</th>
+                            <th>Max Drawdown</th>
+                            <th>Sharpe Ratio</th>
+                            <th>Win Rate</th>
+                            <th>Avg. Trade Duration</th>
+                            <th>Risk Level</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>GridMaster Pro</td>
+                            <td>6.2%</td>
+                            <td>2.8</td>
+                            <td>92%</td>
+                            <td>4.2 hours</td>
+                            <td><span class="performance-badge badge-neutral">Medium</span></td>
+                        </tr>
+                        <tr>
+                            <td>NightScalper</td>
+                            <td>18.7%</td>
+                            <td>1.5</td>
+                            <td>85%</td>
+                            <td>27 minutes</td>
+                            <td><span class="performance-badge badge-negative">High</span></td>
+                        </tr>
+                        <tr>
+                            <td>Market Sentinel</td>
+                            <td>4.8%</td>
+                            <td>3.4</td>
+                            <td>96%</td>
+                            <td>2.3 days</td>
+                            <td><span class="performance-badge badge-positive">Low</span></td>
+                        </tr>
+                        <tr>
+                            <td>Arbitrage Pro</td>
+                            <td>8.3%</td>
+                            <td>2.9</td>
+                            <td>89%</td>
+                            <td>9.5 minutes</td>
+                            <td><span class="performance-badge badge-neutral">Medium</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Strategy Health Section -->
+        <section>
+            <div class="section-header">
+                <h2 class="section-title">Strategy <span>Health</span></h2>
+                <p class="section-subtitle">Current performance indicators for each bot</p>
+            </div>
+            
+            <div class="strategy-health">
+                <div class="health-card">
+                    <h3>GridMaster Pro</h3>
+                    <div>Current Performance: <span style="color: #4ade80;">Optimal</span></div>
+                    <div class="health-meter">
+                        <div class="health-progress health-good" style="width: 92%;"></div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span>Last Signal: 15 min ago</span>
+                        <span>Active Trades: 3</span>
+                    </div>
+                </div>
+                
+                <div class="health-card">
+                    <h3>NightScalper</h3>
+                    <div>Current Performance: <span style="color: #fbbf24;">Moderate</span></div>
+                    <div class="health-meter">
+                        <div class="health-progress health-warning" style="width: 65%;"></div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span>Last Signal: 2 min ago</span>
+                        <span>Active Trades: 7</span>
+                    </div>
+                </div>
+                
+                <div class="health-card">
+                    <h3>Market Sentinel</h3>
+                    <div>Current Performance: <span style="color: #4ade80;">Optimal</span></div>
+                    <div class="health-meter">
+                        <div class="health-progress health-good" style="width: 88%;"></div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span>Last Signal: 2 hrs ago</span>
+                        <span>Active Trades: 2</span>
+                    </div>
+                </div>
+                
+                <div class="health-card">
+                    <h3>Arbitrage Pro</h3>
+                    <div>Current Performance: <span style="color: #f87171;">High Volatility</span></div>
+                    <div class="health-meter">
+                        <div class="health-progress health-critical" style="width: 45%;"></div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span>Last Signal: 30 sec ago</span>
+                        <span>Active Trades: 12</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final CTA -->
+        <section>
+            <div class="section-header">
+                <h2 class="section-title">Ready to <span>Get Started?</span></h2>
+                <p class="section-subtitle">Join thousands of traders using Darkgrid Automation</p>
+                <div style="margin-top: 2rem;">
+                    <a href="product.html" class="btn">View All Bots</a>
+                    <a href="#" class="btn btn-outline">Request Demo</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-logo">
+                <div class="footer-logo-container">
+                    <img src="darkgrid-logo.png" alt="Darkgrid Automation Logo" class="logo-img">
+                    <div class="footer-logo-text">
+                        <span class="footer-logo-dark">DARKGRID</span>
+                        <span class="footer-logo-light">AUTOMATION</span>
+                    </div>
+                </div>
+                <p class="footer-description">Algorithmic trading solutions for modern markets. Institutional-grade technology for retail traders.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h3>Products</h3>
+                <ul>
+                    <li><a href="#">GridMaster Pro</a></li>
+                    <li><a href="#">NightScalper</a></li>
+                    <li><a href="#">Market Sentinel</a></li>
+                    <li><a href="#">Arbitrage Pro</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="#">Documentation</a></li>
+                    <li><a href="#">API Reference</a></li>
+                    <li><a href="#">Tutorials</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h3>Company</h3>
+                <ul>
+                   <li><a href="about.html">About Us</a></li>
+                    <li><a href="careers.html">Careers</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="legal.html">Legal</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p class="footer-copyright">&copy; 2024 Darkgrid Automation. All rights reserved.</p>
+            <div class="footer-legal">
+                <a href="privacy-policy.html">Privacy Policy</a>
+                <a href="terms of service.html">Terms of Service</a>
+                <a href="cookie policy.html">Cookie Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.1/dist/chart.min.js"></script>
+    <script>
+        // Performance Chart
+        const ctx = document.getElementById('performanceChart').getContext('2d');
+        const performanceChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                datasets: [{
+                    label: 'Portfolio Growth',
+                    data: [100, 107.4, 112.6, 110.5, 118.8, 125.5, 130.2, 135.7, 142.3, 148.9, 155.6, 162.4],
+                    borderColor: '#20c9b6',
+                    backgroundColor: 'rgba(32, 201, 182, 0.1)',
+                    borderWidth: 2,
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        mode: 'index',
+                        intersect: false,
+                        callbacks: {
+                            label: function(context) {
+                                return context.dataset.label + ': ' + context.parsed.y + '%';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.1)'
+                        },
+                        ticks: {
+                            callback: function(value) {
+                                return value + '%';
+                            }
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+
+        // Benchmark Chart
+        new Chart(document.getElementById('benchmarkChart').getContext('2d'), {
+            type: 'bar',
+            data: {
+                labels: ['Darkgrid Bots', 'S&P 500', 'Manual Trading', 'Hedge Funds'],
+                datasets: [{
+                    label: 'Annualized Return',
+                    data: [24.7, 10.2, 12.3, 8.7],
+                    backgroundColor: [
+                        'rgba(32, 201, 182, 0.7)',
+                        'rgba(156, 163, 175, 0.7)',
+                        'rgba(156, 163, 175, 0.7)',
+                        'rgba(156, 163, 175, 0.7)'
+                    ],
+                    borderColor: [
+                        '#20c9b6',
+                        '#9ca3af',
+                        '#9ca3af',
+                        '#9ca3af'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.1)'
+                        },
+                        ticks: {
+                            callback: function(value) {
+                                return value + '%';
+                            }
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+
+        // Correlation Chart
+        new Chart(document.getElementById('correlationChart').getContext('2d'), {
+            type: 'radar',
+            data: {
+                labels: ['Liquidity', 'Volatility', 'Trend Strength', 'Mean Reversion', 'Momentum', 'Carry'],
+                datasets: [
+                    {
+                        label: 'GridMaster Pro',
+                        data: [85, 65, 70, 90, 60, 40],
+                        borderColor: '#20c9b6',
+                        backgroundColor: 'rgba(32, 201, 182, 0.2)',
+                        borderWidth: 2
+                    },
+                    {
+                        label: 'NightScalper',
+                        data: [95, 90, 85, 40, 75, 30],
+                        borderColor: '#f87171',
+                        backgroundColor: 'rgba(248, 113, 113, 0.2)',
+                        borderWidth: 2
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        angleLines: {
+                            color: 'rgba(255, 255, 255, 0.1)'
+                        },
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.1)'
+                        },
+                        suggestedMin: 0,
+                        suggestedMax: 100,
+                        ticks: {
+                            backdropColor: 'transparent'
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: {
+                            color: '#e0e0e0'
+                        }
+                    }
+                }
+            }
+        });
+
+        // Timeframe selector
+        const timeframeBtns = document.querySelectorAll('.timeframe-btn');
+        timeframeBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                timeframeBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Update chart data based on timeframe
+                const timeframe = this.dataset.timeframe;
+                let labels, data;
+                
+                switch(timeframe) {
+                    case '1m':
+                        labels = ['Week 1', 'Week 2', 'Week 3', 'Week 4'];
+                        data = [100, 102.5, 105.1, 107.4];
+                        break;
+                    case '3m':
+                        labels = ['Month 1', 'Month 2', 'Month 3'];
+                        data = [100, 107.4, 112.6];
+                        break;
+                    case '6m':
+                        labels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
+                        data = [100, 107.4, 112.6, 110.5, 118.8, 125.5];
+                        break;
+                    case '1y':
+                        labels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                        data = [100, 107.4, 112.6, 110.5, 118.8, 125.5, 130.2, 135.7, 142.3, 148.9, 155.6, 162.4];
+                        break;
+                    case 'all':
+                        labels = ['2022', '2023', '2024'];
+                        data = [100, 142.7, 162.4];
+                        break;
+                }
+                
+                performanceChart.data.labels = labels;
+                performanceChart.data.datasets[0].data = data;
+                performanceChart.update();
+            });
+        });
+
+        // Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+
+        mobileMenuBtn.addEventListener('click', function() {
+            mainNav.classList.toggle('active');
+            const icon = this.querySelector('i');
+            if (mainNav.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Close menu when clicking on a link
+        const navLinks = document.querySelectorAll('nav a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                if (mainNav.classList.contains('active')) {
+                    mainNav.classList.remove('active');
+                    const icon = mobileMenuBtn.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

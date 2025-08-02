@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Darkgrid Automation - Advanced Features</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        :root {
+            --dark-color: #000000;
+            --light-color: #333333;
+            --teal-accent: #20c9b6;
+            --teal-dark: #1a9b8a;
+            --bg-dark: #0a0a0a;
+            --bg-light: #1a1a1a;
+            --text-light: #e0e0e0;
+            --text-muted: #999999;
+            --border-radius: 10px;
+            --section-padding: 6rem 10%;
+            --box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-top: 90px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--bg-dark);
+            padding: 1.25rem 10%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid var(--light-color);
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            padding: 0.75rem 10%;
+            backdrop-filter: blur(10px);
+            background-color: rgba(10,10,10,0.9);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-img {
+            height: 2.8rem;
+            width: auto;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .logo-dark {
+            color: rgb(26, 155, 138);
+            font-weight: 700;
+            font-size: 1.5rem;
+            letter-spacing: -0.5px;
+            text-shadow: 0 0 5px rgba(255,255,255,0.1);
+        }
+
+        .logo-light {
+            color: white;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Mobile Menu Button */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            transition: var(--transition);
+            padding: 0.5rem 0;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--teal-accent);
+        }
+
+        /* Button Styles */
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background-color: var(--teal-accent);
+            color: var(--bg-dark);
+            border-radius: 2rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            min-width: 160px;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: var(--teal-dark);
+            transform: translateY(-3px);
+            box-shadow: var(--box-shadow);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--teal-accent);
+            color: var(--teal-accent);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--teal-accent);
+            color: var(--bg-dark);
+        }
+
+        /* Section Styles */
+        section {
+            padding: var(--section-padding);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .section-title span {
+            color: var(--teal-accent);
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        /* Hero Section */
+        .feature-hero {
+            background: linear-gradient(135deg, rgba(10,10,10,0.95), rgba(32,201,182,0.15)), 
+                        url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') center/cover;
+            text-align: center;
+            padding: 8rem 0;
+            position: relative;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, var(--teal-accent), #2dd4bf);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background-color: var(--bg-light);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            border: 1px solid var(--light-color);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--box-shadow);
+            border-color: var(--teal-accent);
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background-color: var(--teal-accent);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--teal-accent);
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .feature-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--teal-accent);
+            font-weight: 500;
+            gap: 0.5rem;
+            transition: var(--transition);
+            cursor: pointer;
+            text-decoration: none;
+            padding: 0.5rem 0;
+        }
+
+        .feature-link:hover {
+            gap: 1rem;
+        }
+
+        /* Performance Highlights */
+        .highlight-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .highlight-card {
+            background-color: var(--bg-light);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid var(--light-color);
+            transition: var(--transition);
+        }
+
+        .highlight-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--teal-accent);
+        }
+
+        .highlight-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--teal-accent), #2dd4bf);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+            line-height: 1;
+        }
+
+        .highlight-label {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.4;
+        }
+
+        /* Feature Comparison */
+        .comparison-container {
+            background-color: var(--bg-light);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            margin-top: 3rem;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        .comparison-table th, .comparison-table td {
+            padding: 1.25rem;
+            text-align: left;
+            border-bottom: 1px solid var(--light-color);
+        }
+
+        .comparison-table th {
+            background-color: var(--bg-dark);
+            color: var(--teal-accent);
+            font-weight: 600;
+        }
+
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .comparison-table tr:hover td {
+            background-color: rgba(255,255,255,0.03);
+        }
+
+        .feature-check {
+            color: var(--teal-accent);
+            font-size: 1.2rem;
+        }
+
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial-card {
+            background-color: var(--bg-light);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            border: 1px solid var(--light-color);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: """;
+            font-family: serif;
+            font-size: 5rem;
+            color: rgba(32, 201, 182, 0.1);
+            position: absolute;
+            top: 0.5rem;
+            left: 1rem;
+            line-height: 1;
+        }
+
+        .testimonial-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-avatar {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--teal-accent);
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+        }
+
+        .testimonial-rating {
+            color: var(--teal-accent);
+            font-size: 0.9rem;
+        }
+
+        .testimonial-text {
+            color: var(--text-muted);
+            font-style: italic;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .bot-used {
+            color: var(--teal-accent);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            text-align: center;
+            border-radius: var(--border-radius);
+            padding: 4rem 2rem;
+            margin-top: 3rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            z-index: 2000;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .modal-content {
+            background-color: var(--bg-dark);
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            max-width: 800px;
+            width: 90%;
+            position: relative;
+            border: 1px solid var(--teal-accent);
+            box-shadow: 0 5px 30px rgba(32, 201, 182, 0.3);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.8rem;
+            color: #999;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--teal-accent);
+        }
+
+        .modal-body {
+            padding: 20px 0;
+        }
+
+        .feature-stats {
+            margin: 25px 0;
+        }
+
+        .feature-stats ul {
+            margin-top: 15px;
+            padding-left: 20px;
+        }
+
+        .feature-stats li {
+            margin-bottom: 10px;
+            color: var(--teal-accent);
+            line-height: 1.6;
+        }
+
+        .video-container {
+            margin-top: 30px;
+        }
+
+        .video-container video {
+            width: 100%;
+            border-radius: var(--border-radius);
+            margin-top: 15px;
+        }
+
+        .loading-spinner {
+            text-align: center;
+            padding: 2rem;
+            color: var(--teal-accent);
+        }
+
+        .loading-spinner i {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        /* Footer Styles */
+        footer {
+            background-color: var(--bg-dark);
+            border-top: 1px solid var(--light-color);
+            padding: 3rem 10%;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-logo {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .footer-logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .footer-logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .footer-logo-dark {
+            color: rgb(26, 155, 138);
+            font-weight: 700;
+            font-size: 1.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .footer-logo-light {
+            color: white;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .footer-description {
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .footer-social a {
+            color: var(--text-light);
+            font-size: 1.2rem;
+            transition: var(--transition);
+            padding: 0.5rem;
+        }
+
+        .footer-social a:hover {
+            color: var(--teal-accent);
+        }
+
+        .footer-links h3 {
+            color: var(--teal-accent);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: var(--transition);
+            display: block;
+            padding: 0.3rem 0;
+        }
+
+        .footer-links a:hover {
+            color: var(--teal-accent);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--light-color);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-copyright {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .footer-legal {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-legal a {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: var(--transition);
+            padding: 0.3rem 0;
+        }
+
+        .footer-legal a:hover {
+            color: var(--teal-accent);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            :root {
+                --section-padding: 5rem 8%;
+            }
+            
+            .hero-title {
+                font-size: 3.2rem;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            :root {
+                --section-padding: 5rem 7%;
+            }
+            
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --section-padding: 4rem 5%;
+            }
+            
+            body {
+                padding-top: 70px;
+            }
+
+            header {
+                padding: 1rem 5%;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            nav {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: var(--bg-dark);
+                flex-direction: column;
+                align-items: center;
+                gap: 1.5rem;
+                padding: 2rem 0;
+                border-bottom: 1px solid var(--light-color);
+                transform: translateY(-150%);
+                transition: transform 0.3s ease-in-out;
+                z-index: 999;
+            }
+            
+            nav.active {
+                transform: translateY(0);
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .feature-hero {
+                padding: 6rem 0;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            :root {
+                --section-padding: 3rem 5%;
+            }
+            
+            body {
+                padding-top: 60px;
+            }
+
+            header {
+                padding: 0.75rem 5%;
+            }
+
+            .logo-img {
+                height: 2.2rem;
+            }
+
+            .logo-dark {
+                font-size: 1.2rem;
+            }
+
+            .logo-light {
+                font-size: 0.7rem;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+                margin-bottom: 1rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .section-subtitle {
+                font-size: 1rem;
+            }
+
+            .feature-card, .highlight-card, .testimonial-card {
+                padding: 1.5rem;
+            }
+
+            .feature-icon {
+                font-size: 2rem;
+            }
+
+            .highlight-value {
+                font-size: 2rem;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+
+            .footer-legal {
+                justify-content: center;
+                gap: 1rem;
+            }
+
+            .modal-content {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .logo-container {
+                gap: 0.5rem;
+            }
+
+            .logo-text {
+                line-height: 1;
+            }
+
+            .logo-dark {
+                font-size: 1rem;
+            }
+
+            .logo-light {
+                font-size: 0.6rem;
+            }
+
+            .hero-title {
+                font-size: 1.8rem;
+            }
+
+            .hero-subtitle {
+                font-size: 0.9rem;
+            }
+
+            .feature-card h3, .highlight-card h3 {
+                font-size: 1.1rem;
+            }
+
+            .modal-content {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="mainHeader">
+        <div class="logo-container">
+            <img src="darkgrid-logo.png" alt="Darkgrid Automation Logo" class="logo-img">
+            <div class="logo-text">
+                <span class="logo-dark">DARKGRID</span>
+                <span class="logo-light">AUTOMATION</span>
+            </div>
+        </div>
+        
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <nav id="mainNav">
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="features.html" class="active">Features</a>
+            <a href="performance.html">Performance</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="feature-hero">
+            <div class="hero-content">
+                <h1 class="hero-title">Advanced Trading Technology</h1>
+                <p class="hero-subtitle">Discover the cutting-edge features that make Darkgrid Automation bots outperform manual trading and other algorithmic solutions</p>
+                <div class="cta-buttons">
+                    <a href="product.html" class="btn">View All Bots</a>
+                    <a href="#" class="btn btn-outline">Live Demo</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Core Features -->
+        <section>
+            <div class="section-header">
+                <h2 class="section-title">Core <span>Features</span></h2>
+                <p class="section-subtitle">Every Darkgrid bot includes these powerful capabilities as standard</p>
+            </div>
+            
+            <div class="features-grid">
+                <!-- Feature 1 -->
+                <div class="feature-card" data-feature="ai-market-analysis">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>AI Market Analysis</h3>
+                    <p>Our neural networks analyze 127 market indicators in real-time, adapting to changing conditions faster than human traders.</p>
+                    <div class="feature-link">
+                        Learn more <i class="fas fa-arrow-right"></i>
+                    </div>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="feature-card" data-feature="dynamic-risk">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Dynamic Risk Management</h3>
+                    <p>Automatically adjusts position sizes and stop-loss levels based on account balance and current volatility.</p>
+                    <div class="feature-link">
+                        Learn more <i class="fas fa-arrow-right"></i>
+                    </div>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="feature-card" data-feature="fast-execution">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Ultra-Fast Execution</h3>
+                    <p>Average trade execution speed of 47ms - 12x faster than manual trading through brokers.</p>
+                    <div class="feature-link">
+                        Learn more <i class="fas fa-arrow-right"></i>
+                    </div>
+                </div>
+                
+                <!-- Feature 4 -->
+                <div class="feature-card" data-feature="multi-timeframe">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-network"></i>
+                    </div>
+                    <h3>Multi-Timeframe Analysis</h3>
+                    <p>Simultaneously evaluates market conditions across 9 timeframes from 1-minute to weekly charts.</p>
+                    <div class="feature-link">
+                        Learn more <i class="fas fa-arrow-right"></i>
+                    </div>
+                </div>
+                
+                <!-- Feature 5 -->
+                <div class="feature-card" data-feature="news-filter">
+                    <div class="feature-icon">
+                        <i class="fas fa-newspaper"></i>
+                    </div>
+                    <h3>News Sentiment Filter</h3>
+                    <p>Integrates with 23 news sources to avoid trading during high-impact news events.</p>
+                    <div class="feature-link">
+                        Learn more <i class="fas fa-arrow-right"></i>
+                    </div>
+                </div>
+                
+                <!-- Feature 6 -->
+                <div class="feature-card" data-feature="custom-strategies">
+                    <div class="feature-icon">
+                        <i class="fas fa-sliders-h"></i>
+                    </div>
+                    <h3>Customizable Strategies</h3>
+                    <p>Easily adjust risk parameters, trading hours, and instrument preferences to match your style.</p>
+                    <div class="feature-link">
+                        Learn more <i class="fas fa-arrow-right"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Performance Highlights -->
+        <section>
+            <div class="section-header">
+                <h2 class="section-title">Performance <span>Highlights</span></h2>
+                <p class="section-subtitle">Quantifiable advantages of our algorithmic trading technology</p>
+            </div>
+            
+            <div class="highlight-cards">
+                <div class="highlight-card">
+                    <div class="highlight-value">8.2x</div>
+                    <div class="highlight-label">Faster decision making than human traders</div>
+                </div>
+                
+                <div class="highlight-card">
+                    <div class="highlight-value">94%</div>
+                    <div class="highlight-label">Reduction in emotional trading errors</div>
+                </div>
+                
+                <div class="highlight-card">
+                    <div class="highlight-value">24/7</div>
+                    <div class="highlight-label">Market monitoring without fatigue</div>
+                </div>
+                
+                <div class="highlight-card">
+                    <div class="highlight-value">127</div>
+                    <div class="highlight-label">Technical indicators analyzed per trade</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feature Comparison -->
+        <section>
+            <div class="section-header">
+                <h2 class="section-title">Feature <span>Comparison</span></h2>
+                <p class="section-subtitle">How Darkgrid Automation outperforms other trading solutions</p>
+            </div>
+            
+            <div class="comparison-container">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Manual Trading</th>
+                            <th>Basic Bots</th>
+                            <th>Darkgrid Bots</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Real-time Market Analysis</td>
+                            <td><i class="fas fa-check feature-check"></i> Limited</td>
+                            <td><i class="fas fa-check feature-check"></i> Basic</td>
+                            <td><i class="fas fa-check feature-check"></i> Advanced AI</td>
+                        </tr>
+                        <tr>
+                            <td>24/7 Operation</td>
+                            <td><i class="fas fa-times"></i></td>
+                            <td><i class="fas fa-check feature-check"></i></td>
+                            <td><i class="fas fa-check feature-check"></i></td>
+                        </tr>
+                        <tr>
+                            <td>Emotion-Free Trading</td>
+                            <td><i class="fas fa-times"></i></td>
+                            <td><i class="fas fa-check feature-check"></i></td>
+                            <td><i class="fas fa-check feature-check"></i></td>
+                        </tr>
+                        <tr>
+                            <td>Multi-Timeframe Analysis</td>
+                            <td><i class="fas fa-check feature-check"></i> Limited</td>
+                            <td><i class="fas fa-check feature-check"></i> Basic</td>
+                            <td><i class="fas fa-check feature-check"></i> 9 Timeframes</td>
+                        </tr>
+                        <tr>
+                            <td>News Sentiment Filtering</td>
+                            <td><i class="fas fa-times"></i></td>
+                            <td><i class="fas fa-times"></i></td>
+                            <td><i class="fas fa-check feature-check"></i> 23 Sources</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section>
+            <div class="section-header">
+                <h2 class="section-title">Trader <span>Testimonials</span></h2>
+                <p class="section-subtitle">Hear from traders who've transformed their results with Darkgrid</p>
+            </div>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="testimonial-header">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="James K." class="testimonial-avatar">
+                            <div>
+                                <div class="testimonial-author">James K.</div>
+                                <div class="testimonial-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="testimonial-text">"The GridMaster Pro has completely transformed my trading. After 3 months, I'm consistently making 7-9% monthly with minimal drawdown."</p>
+                        <div class="bot-used">
+                            <i class="fas fa-robot"></i> Using: GridMaster Pro
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="testimonial-header">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Amina O." class="testimonial-avatar">
+                            <div>
+                                <div class="testimonial-author">Amina O.</div>
+                                <div class="testimonial-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="testimonial-text">"NightScalper is aggressive but worth it. Made back my investment in 2 months. You need nerves of steel though!"</p>
+                        <div class="bot-used">
+                            <i class="fas fa-robot"></i> Using: NightScalper
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="testimonial-header">
+                            <img src="https://randomuser.me/api/portraits/men/67.jpg" alt="David T." class="testimonial-avatar">
+                            <div>
+                                <div class="testimonial-author">David T.</div>
+                                <div class="testimonial-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="testimonial-text">"Market Sentinel is perfect for my retirement account. Steady, reliable growth with minimal monitoring needed."</p>
+                        <div class="bot-used">
+                            <i class="fas fa-robot"></i> Using: Market Sentinel
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final CTA -->
+        <section>
+            <div class="cta-section">
+                <h2 class="section-title">Ready to Transform <span>Your Trading?</span></h2>
+                <p class="section-subtitle">Join thousands of traders achieving consistent results with Darkgrid Automation</p>
+                <div class="cta-buttons">
+                    <a href="product.html" class="btn">Get Started Today</a>
+                    <a href="#" class="btn btn-outline">Contact Our Team</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Feature Modal -->
+    <div class="modal" id="featureModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-body" id="modalContent">
+                <!-- Content will be inserted here dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-logo">
+                <div class="footer-logo-container">
+                    <img src="darkgrid-logo.png" alt="Darkgrid Automation Logo" class="logo-img">
+                    <div class="footer-logo-text">
+                        <span class="footer-logo-dark">DARKGRID</span>
+                        <span class="footer-logo-light">AUTOMATION</span>
+                    </div>
+                </div>
+                <p class="footer-description">Algorithmic trading solutions for modern markets.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h3>Products</h3>
+                <ul>
+                    <li><a href="#">GridMaster Pro</a></li>
+                    <li><a href="#">NightScalper</a></li>
+                    <li><a href="#">Market Sentinel</a></li>
+                    <li><a href="#">Arbitrage Pro</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="#">Documentation</a></li>
+                    <li><a href="#">API Reference</a></li>
+                    <li><a href="#">Tutorials</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="careers.html">Careers</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="legal.html">Legal</a></li>>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p class="footer-copyright">&copy; 2024 Darkgrid Automation. All rights reserved.</p>
+            <div class="footer-legal">
+                <a href="privacy-policy.html">Privacy Policy</a>
+                <a href="terms of service.html">Terms of Service</a>
+                <a href="cookie policy.html">Cookie Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+            mobileMenuBtn.innerHTML = mainNav.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                mainNav.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // Header Scroll Effect
+        const mainHeader = document.getElementById('mainHeader');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                mainHeader.classList.add('scrolled');
+            } else {
+                mainHeader.classList.remove('scrolled');
+            }
+        });
+
+        // Feature Data - Would normally come from a database/API
+        const featureDetails = {
+            "ai-market-analysis": {
+                title: "AI Market Analysis",
+                description: "Our neural networks analyze 127 market indicators in real-time using deep learning algorithms trained on 10+ years of market data. The system continuously adapts to changing market conditions with a 92% prediction accuracy rate.",
+                stats: [
+                    "127 technical indicators monitored",
+                    "92% prediction accuracy",
+                    "Real-time adaptation every 500ms",
+                    "Self-learning algorithms improve over time"
+                ],
+                video: "ai-analysis-demo.mp4"
+            },
+            "dynamic-risk": {
+                title: "Dynamic Risk Management",
+                description: "Automatically adjusts position sizes from 0.1% to 5% of account balance based on volatility metrics. Implements trailing stops that adapt to market conditions with millisecond precision.",
+                stats: [
+                    "0.1%-5% dynamic position sizing",
+                    "Volatility-adjusted stops",
+                    "Real-time recalibration",
+                    "Max drawdown protection"
+                ]
+            },
+            "fast-execution": {
+                title: "Ultra-Fast Execution",
+                description: "Our proprietary execution engine achieves average trade speeds of 47ms - 12x faster than manual trading through brokers. Latency-optimized routing ensures you get the best fills.",
+                stats: [
+                    "47ms average execution speed",
+                    "Multi-broker routing",
+                    "Smart order types",
+                    "Redundant connectivity"
+                ]
+            },
+            "multi-timeframe": {
+                title: "Multi-Timeframe Analysis",
+                description: "Simultaneously evaluates market conditions across 9 timeframes from 1-minute to weekly charts. Identifies confluence points where multiple timeframes align for high-probability trades.",
+                stats: [
+                    "9 integrated timeframes",
+                    "Confluence detection",
+                    "Weighted signal scoring",
+                    "Adaptive timeframe selection"
+                ]
+            },
+            "news-filter": {
+                title: "News Sentiment Filter",
+                description: "Integrates with 23 global news sources and economic calendars to avoid trading during high-impact news events. Sentiment analysis identifies market-moving news in real-time.",
+                stats: [
+                    "23 integrated news sources",
+                    "Real-time sentiment scoring",
+                    "Economic calendar integration",
+                    "Volatility buffers"
+                ]
+            },
+            "custom-strategies": {
+                title: "Customizable Strategies",
+                description: "Easily adjust risk parameters, trading hours, and instrument preferences to match your style. Our intuitive interface makes strategy customization accessible without coding.",
+                stats: [
+                    "Risk parameter controls",
+                    "Trading hour settings",
+                    "Instrument preferences",
+                    "Strategy templates"
+                ]
+            }
+        };
+
+        // Learn More Modal Functionality
+        document.querySelectorAll('.feature-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const featureCard = this.closest('.feature-card');
+                const featureId = featureCard.getAttribute('data-feature');
+                showFeatureModal(featureId);
+            });
+        });
+
+        function showFeatureModal(featureId) {
+            const modal = document.getElementById('featureModal');
+            const feature = featureDetails[featureId];
+            
+            // Show loading state
+            modal.style.display = "block";
+            document.getElementById('modalContent').innerHTML = `
+                <div class="loading-spinner">
+                    <i class="fas fa-circle-notch fa-spin"></i>
+                    Loading feature details...
+                </div>
+            `;
+            
+            // Simulate loading delay (replace with actual API call in production)
+            setTimeout(() => {
+                // Build modal content
+                let content = `
+                    <h3>${feature.title}</h3>
+                    <p>${feature.description}</p>
+                    <div class="feature-stats">
+                        <h4>Key Specifications:</h4>
+                        <ul>
+                            ${feature.stats.map(stat => `<li>${stat}</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+                
+                if(feature.video) {
+                    content += `
+                        <div class="video-container">
+                            <h4>See it in action:</h4>
+                            <video controls poster="video-poster.jpg">
+                                <source src="${feature.video}" type="video/mp4">
+                                Your browser doesn't support HTML5 video.
+                            </video>
+                        </div>
+                    `;
+                }
+                
+                document.getElementById('modalContent').innerHTML = content;
+            }, 800);
+        }
+
+        // Close modal
+        document.querySelector('.close-modal').addEventListener('click', function() {
+            document.getElementById('featureModal').style.display = "none";
+        });
+
+        // Close when clicking outside modal
+        window.addEventListener('click', function(e) {
+            if(e.target == document.getElementById('featureModal')) {
+                document.getElementById('featureModal').style.display = "none";
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

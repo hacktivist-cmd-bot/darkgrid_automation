@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <title>Darkgrid Automation - Our Trading Bots</title>
+    <!-- Paystack Inline JS -->
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+    <style>
+        /* Base Styles (Mobile First) */
+        :root {
+            --bg-dark: #121212;
+            --bg-darker: #0a0a0a;
+            --text-light: #f5f5f5;
+            --text-muted: #aaaaaa;
+            --teal-accent: #20c9b6;
+            --teal-dark: rgb(26, 155, 138);
+            --red-accent: #e63946;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-top: 70px;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--bg-darker);
+            padding: 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid #333;
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            padding: 0.8rem 1rem;
+            backdrop-filter: blur(10px);
+            background-color: rgba(10, 10, 10, 0.95);
+            justify-content: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: absolute;
+            left: 1.5rem;
+        }
+
+        .logo-img {
+            height: 40px;
+            width: auto;
+            transition: var(--transition);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .logo-dark {
+            color: var(--teal-accent);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .logo-light {
+            color: var(--text-light);
+            font-size: 0.8rem;
+        }
+
+        /* Mobile Menu Button */
+        .mobile-menu-btn {
+            display: block;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 1001;
+            position: absolute;
+            right: 1rem;
+        }
+
+        nav {
+            display: none;
+            flex-direction: column;
+            position: fixed;
+            top: 70px;
+            left: 0;
+            width: 100%;
+            background-color: var(--bg-darker);
+            padding: 1rem;
+            border-bottom: 1px solid #333;
+            transform: translateY(-150%);
+            transition: transform 0.3s ease-in-out;
+            z-index: 999;
+        }
+
+        nav.active {
+            display: flex;
+            transform: translateY(0);
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #333;
+            transition: var(--transition);
+        }
+
+        nav a.active {
+            color: var(--teal-accent);
+            font-weight: 600;
+        }
+
+        /* Main Content */
+        .products {
+            padding: 2rem 1rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .section-header h2 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+
+        .section-header h2 span {
+            color: var(--teal-accent);
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .product-card {
+            background-color: var(--bg-darker);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            border: 1px solid #333;
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--box-shadow);
+            border-color: var(--teal-accent);
+        }
+
+        .product-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background-color: var(--teal-accent);
+            color: var(--bg-darker);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .product-badge.high-risk {
+            background-color: var(--red-accent);
+        }
+
+        .product-image {
+            margin-bottom: 1rem;
+        }
+
+        .product-image img {
+            width: 100%;
+            border-radius: var(--border-radius);
+            border: 1px solid #333;
+        }
+
+        .product-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            color: var(--teal-accent);
+        }
+
+        .product-rating span {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .product-description {
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .product-stats {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: #1a1a1a;
+            padding: 0.8rem;
+            border-radius: var(--border-radius);
+            font-size: 0.9rem;
+        }
+
+        .stat i {
+            color: var(--teal-accent);
+        }
+
+        .product-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--teal-accent);
+        }
+
+        .license {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            background-color: var(--teal-accent);
+            color: var(--bg-darker);
+            padding: 0.8rem 1.5rem;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            text-align: center;
+            transition: background-color 0.3s;
+            min-width: 160px;
+        }
+
+        .btn:hover {
+            background-color: var(--teal-dark);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--teal-accent);
+            color: var(--teal-accent);
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(32, 201, 182, 0.1);
+        }
+
+        /* Product Modal */
+        .product-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .modal-content {
+            background-color: var(--bg-dark);
+            margin: 1rem auto;
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            width: 95%;
+            max-width: 900px;
+            position: relative;
+            border: 1px solid var(--teal-accent);
+            box-shadow: 0 5px 30px rgba(32, 201, 182, 0.3);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.8rem;
+            color: #999;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--teal-accent);
+        }
+
+        .modal-body {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .modal-product-image img {
+            width: 100%;
+            border-radius: var(--border-radius);
+            border: 1px solid #333;
+        }
+
+        .modal-product-info h3 {
+            color: var(--teal-accent);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .modal-stats {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-stats .stat {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: #1a1a1a;
+            padding: 0.8rem;
+            border-radius: var(--border-radius);
+            font-size: 0.9rem;
+        }
+
+        .modal-product-info h4 {
+            color: var(--text-light);
+            margin: 1rem 0 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .modal-product-info ul {
+            margin: 1rem 0;
+            padding-left: 1.2rem;
+        }
+
+        .modal-product-info li {
+            color: #bbb;
+            margin-bottom: 0.5rem;
+            line-height: 1.5;
+            font-size: 0.95rem;
+        }
+
+        /* Email Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+        }
+
+        .modal-content {
+            background-color: var(--bg-dark);
+            margin: 2rem auto;
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .form-group {
+            margin-top: 1.5rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border-radius: var(--border-radius);
+            border: 1px solid #333;
+            background-color: #1a1a1a;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        /* Comparison Table */
+        .comparison-section {
+            margin: 3rem 0;
+        }
+
+        .comparison-section h3 {
+            text-align: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .comparison-section h3 span {
+            color: var(--teal-accent);
+        }
+
+        .comparison-table {
+            overflow-x: auto;
+            margin-bottom: 2rem;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th, td {
+            padding: 0.8rem;
+            text-align: left;
+            border-bottom: 1px solid #333;
+        }
+
+        th {
+            background-color: #1a1a1a;
+            color: var(--teal-accent);
+        }
+
+        tr:hover {
+            background-color: #1a1a1a;
+        }
+
+        /* Testimonials */
+        .testimonials-section {
+            margin: 3rem 0;
+        }
+
+        .testimonials-section h3 {
+            text-align: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .testimonials-section h3 span {
+            color: var(--teal-accent);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .testimonial-card {
+            background-color: var(--bg-darker);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            border: 1px solid #333;
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-header img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .rating {
+            color: var(--teal-accent);
+        }
+
+        .bot-used {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 1rem;
+        }
+
+        /* FAQ */
+        .faq-section {
+            margin: 3rem 0;
+        }
+
+        .faq-section h3 {
+            text-align: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .faq-section h3 span {
+            color: var(--teal-accent);
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .faq-item {
+            background-color: var(--bg-darker);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            border: 1px solid #333;
+        }
+
+        .faq-question {
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .faq-answer {
+            padding: 0 1rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+
+        .faq-answer.active {
+            padding: 0 1rem 1rem;
+            max-height: 500px;
+        }
+
+        /* CTA */
+        .product-cta {
+            text-align: center;
+            margin: 3rem 0;
+            padding: 2rem 1rem;
+            background-color: var(--bg-darker);
+            border-radius: var(--border-radius);
+            border: 1px solid #333;
+        }
+
+        .product-cta h3 {
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+        }
+
+        .product-cta p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        /* Payment Status */
+        .payment-status {
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: var(--border-radius);
+            text-align: center;
+            display: none;
+        }
+
+        .payment-success {
+            background-color: rgba(46, 204, 113, 0.2);
+            border: 1px solid #2ecc71;
+            color: #2ecc71;
+        }
+
+        .payment-info {
+            background-color: rgba(52, 152, 219, 0.2);
+            border: 1px solid #3498db;
+            color: #3498db;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--bg-darker);
+            padding: 3rem 1rem;
+            border-top: 1px solid #333;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .footer-logo .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-logo p {
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer-social a {
+            color: var(--text-light);
+            font-size: 1.2rem;
+            transition: color 0.3s;
+            padding: 0.5rem;
+        }
+
+        .footer-social a:hover {
+            color: var(--teal-accent);
+        }
+
+        .footer-links h4 {
+            color: var(--teal-accent);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+            display: block;
+            padding: 0.3rem 0;
+        }
+
+        .footer-links a:hover {
+            color: var(--teal-accent);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #333;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-bottom-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+            padding: 0.3rem 0;
+        }
+
+        .footer-bottom-links a:hover {
+            color: var(--teal-accent);
+        }
+
+        /* Responsive Design */
+        @media (min-width: 576px) {
+            body {
+                padding-top: 80px;
+            }
+
+            header {
+                padding: 1rem 1.5rem;
+            }
+
+            .logo-img {
+                height: 45px;
+            }
+
+            .logo-dark {
+                font-size: 1.3rem;
+            }
+
+            .logo-light {
+                font-size: 0.85rem;
+            }
+
+            .products {
+                padding: 2.5rem 1.5rem;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .product-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .modal-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .testimonials-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 768px) {
+            .mobile-menu-btn {
+                display: none;
+            }
+
+            nav {
+                display: flex;
+                position: static;
+                flex-direction: row;
+                width: auto;
+                background-color: transparent;
+                padding: 0;
+                border-bottom: none;
+                transform: none;
+                margin: 0 auto;
+            }
+
+            nav a {
+                padding: 0.5rem 1rem;
+                border-bottom: none;
+                font-size: 0.9rem;
+            }
+
+            .products {
+                padding: 3rem 2rem;
+            }
+
+            .faq-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 992px) {
+            .product-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .modal-body {
+                flex-direction: row;
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .product-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .testimonials-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header id="mainHeader">
+        <div class="logo-container">
+            <img src="darkgrid-logo.png" alt="Darkgrid Automation Logo" class="logo-img">
+            <div class="logo-text">
+                <span class="logo-dark">DARKGRID</span>
+                <span class="logo-light">AUTOMATION</span>
+            </div>
+        </div>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <nav id="mainNav">
+            <a href="index.html">Home</a>
+            <a href="product.html" class="active">Products</a>
+            <a href="features.html">Features</a>
+            <a href="performance.html">Performance</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Products Section -->
+    <section class="products">
+        <div class="section-header">
+            <h2>Our <span>Algorithmic</span> Solutions</h2>
+            <p>Choose the perfect trading bot for your strategy and risk profile</p>
+        </div>
+
+        <div class="product-grid">
+            <!-- Product 1 -->
+            <div class="product-card" onclick="showProductDetails('GridMaster Pro')">
+                <div class="product-badge">MOST POPULAR</div>
+                <div class="product-image">
+                    <img src="bot-gridmaster.jpg" alt="GridMaster Pro Bot">
+                </div>
+                <h3>GridMaster Pro</h3>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <span>4.7 (128)</span>
+                </div>
+                <p class="product-description">Advanced grid trading algorithm with dynamic level adjustment and risk management</p>
+                <div class="product-stats">
+                    <div class="stat">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Avg. Monthly: +8.2%</span>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Risk Level: Medium</span>
+                    </div>
+                </div>
+                <div class="product-price">
+                    <span class="price">₦149,500</span>
+                    <span class="license">Lifetime License</span>
+                </div>
+                <button class="btn paystack-btn" 
+                        data-product="GridMaster Pro" 
+                        data-amount="14950000" 
+                        data-email="">
+                    Get GridMaster Pro
+                </button>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card" onclick="showProductDetails('NightScalper')">
+                <div class="product-badge high-risk">HIGH RISK</div>
+                <div class="product-image">
+                    <img src="bot-scalper.jpg" alt="NightScalper Bot">
+                </div>
+                <h3>NightScalper</h3>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <span>4.2 (89)</span>
+                </div>
+                <p class="product-description">London/NY session scalper with aggressive entry strategy and tight stop management</p>
+                <div class="product-stats">
+                    <div class="stat">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Avg. Monthly: +12.5%</span>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Risk Level: High</span>
+                    </div>
+                </div>
+                <div class="product-price">
+                    <span class="price">₦199,500</span>
+                    <span class="license">Lifetime License</span>
+                </div>
+                <button class="btn paystack-btn" 
+                        data-product="NightScalper" 
+                        data-amount="19950000" 
+                        data-email="">
+                    Get NightScalper
+                </button>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card" onclick="showProductDetails('Market Sentinel')">
+                <div class="product-badge">LOW RISK</div>
+                <div class="product-image">
+                    <img src="bot-sentinel.jpg" alt="Market Sentinel Bot">
+                </div>
+                <h3>Market Sentinel</h3>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <span>4.9 (156)</span>
+                </div>
+                <p class="product-description">Swing trading bot with AI-powered sentiment analysis and position sizing</p>
+                <div class="product-stats">
+                    <div class="stat">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Avg. Monthly: +5.8%</span>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Risk Level: Low</span>
+                    </div>
+                </div>
+                <div class="product-price">
+                    <span class="price">₦124,500</span>
+                    <span class="license">Lifetime License</span>
+                </div>
+                <button class="btn paystack-btn" 
+                        data-product="Market Sentinel" 
+                        data-amount="12450000" 
+                        data-email="">
+                    Get Market Sentinel
+                </button>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="product-card" onclick="showProductDetails('Arbitrage Pro')">
+                <div class="product-badge">NEW</div>
+                <div class="product-image">
+                    <img src="bot-arbitrage.jpg" alt="Arbitrage Pro Bot">
+                </div>
+                <h3>Arbitrage Pro</h3>
+                <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <span>5.0 (42)</span>
+                </div>
+                <p class="product-description">Multi-broker arbitrage system with latency optimization and spread capture</p>
+                <div class="product-stats">
+                    <div class="stat">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Avg. Monthly: +9.4%</span>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Risk Level: Medium</span>
+                    </div>
+                </div>
+                <div class="product-price">
+                    <span class="price">₦299,500</span>
+                    <span class="license">Lifetime License</span>
+                </div>
+                <button class="btn paystack-btn" 
+                        data-product="Arbitrage Pro" 
+                        data-amount="29950000" 
+                        data-email="">
+                    Get Arbitrage Pro
+                </button>
+            </div>
+        </div>
+
+        <!-- Product Details Modal -->
+        <div id="productDetailsModal" class="product-modal">
+            <div class="modal-content">
+                <span class="close-modal" onclick="closeProductModal()">&times;</span>
+                <div class="modal-body">
+                    <div class="modal-product-image">
+                        <img id="modalProductImage" src="" alt="">
+                    </div>
+                    <div class="modal-product-info">
+                        <h3 id="modalProductName"></h3>
+                        <div class="modal-stats">
+                            <div class="stat">
+                                <i class="fas fa-chart-line"></i>
+                                <span id="modalProductReturn"></span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-shield-alt"></i>
+                                <span id="modalProductRisk"></span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-clock"></i>
+                                <span id="modalProductSession"></span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-money-bill-wave"></i>
+                                <span id="modalProductPrice"></span>
+                            </div>
+                        </div>
+                        <h4>Strategy Details</h4>
+                        <p id="modalProductDescription"></p>
+                        <h4>Key Features</h4>
+                        <ul id="modalProductFeatures"></ul>
+                        <button class="btn paystack-btn" id="modalPayButton">
+                            Purchase Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Email Collection Modal -->
+        <div class="modal" id="emailModal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <div class="modal-body">
+                    <h3>Enter Your Email</h3>
+                    <p>We'll send your purchase receipt and download instructions to this address</p>
+                    <form id="emailForm">
+                        <div class="form-group">
+                            <input type="email" id="customerEmail" placeholder="your@email.com" required>
+                            <button type="submit" class="btn">Continue to Payment</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Status Messages -->
+        <div id="paymentStatus" style="display: none;"></div>
+
+        <!-- Comparison Table -->
+        <div class="comparison-section">
+            <h3>Bot <span>Comparison</span></h3>
+            <div class="comparison-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>GridMaster Pro</th>
+                            <th>NightScalper</th>
+                            <th>Market Sentinel</th>
+                            <th>Arbitrage Pro</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Strategy Type</td>
+                            <td>Grid Trading</td>
+                            <td>Scalping</td>
+                            <td>Swing Trading</td>
+                            <td>Arbitrage</td>
+                        </tr>
+                        <tr>
+                            <td>Best For</td>
+                            <td>Range Markets</td>
+                            <td>Volatile Markets</td>
+                            <td>Trend Markets</td>
+                            <td>Multi-Broker</td>
+                        </tr>
+                        <tr>
+                            <td>Avg. Monthly Return</td>
+                            <td>8.2%</td>
+                            <td>12.5%</td>
+                            <td>5.8%</td>
+                            <td>9.4%</td>
+                        </tr>
+                        <tr>
+                            <td>Max Drawdown</td>
+                            <td>15%</td>
+                            <td>25%</td>
+                            <td>8%</td>
+                            <td>12%</td>
+                        </tr>
+                        <tr>
+                            <td>Pairs Recommended</td>
+                            <td>EUR/USD, GBP/USD</td>
+                            <td>Gold, USD/JPY</td>
+                            <td>All Majors</td>
+                            <td>All Liquid Pairs</td>
+                        </tr>
+                        <tr>
+                            <td>Minimum Deposit</td>
+                            <td>₦50,000</td>
+                            <td>₦100,000</td>
+                            <td>₦30,000</td>
+                            <td>₦200,000</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Testimonials Section -->
+        <div class="testimonials-section">
+            <h3>Trader <span>Testimonials</span></h3>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <img src="user1.jpg" alt="Trader James K.">
+                        <div>
+                            <h4>James K.</h4>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p>"The GridMaster Pro has completely transformed my trading. After 3 months, I'm consistently making 7-9% monthly with minimal drawdown. The risk management is exceptional."</p>
+                    <div class="bot-used">
+                        <span>Using:</span> GridMaster Pro
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <img src="user2.jpg" alt="Trader Amina O.">
+                        <div>
+                            <h4>Amina O.</h4>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p>"NightScalper is aggressive but worth it. Made back my investment in 2 months. You need nerves of steel though - the drawdowns can be scary!"</p>
+                    <div class="bot-used">
+                        <span>Using:</span> NightScalper
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <img src="user3.jpg" alt="Trader David T.">
+                        <div>
+                            <h4>David T.</h4>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p>"Market Sentinel is perfect for my retirement account. Steady, reliable growth with minimal monitoring needed. The AI sentiment analysis is surprisingly accurate."</p>
+                    <div class="bot-used">
+                        <span>Using:</span> Market Sentinel
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="faq-section">
+            <h3>Frequently <span>Asked Questions</span></h3>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>What payment methods do you accept?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We accept all major payment methods through Paystack including debit/credit cards (Visa, Mastercard, Verve), bank transfers, and mobile money. All payments are securely processed.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>How do I get my EA after payment?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Immediately after successful payment, you'll be redirected to a download page with your license key and installation instructions. We also email everything to the address you provide.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>Do these bots work with any broker?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Our bots work with most MetaTrader 4/5 brokers. We recommend brokers with low latency and tight spreads. After purchase, we provide a list of recommended brokers.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>Is there a money-back guarantee?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes! We offer a 30-day money-back guarantee if the bot doesn't perform as described in its documentation. Please review the bot's historical performance before expecting similar results.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>Can I run multiple bots on one account?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, but we recommend testing compatibility first. Some strategies may conflict if trading the same pairs. Our support team can help with configuration.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>Do I need programming knowledge to use these?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>No! All our bots come with simple setup guides. However, basic trading knowledge is recommended to understand risk parameters and performance metrics.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="product-cta">
+            <h3>Not sure which bot is right for you?</h3>
+            <p>Take our 2-minute questionnaire to get a personalized recommendation</p>
+            <a href="#" class="btn btn-outline">Help Me Choose</a>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <div class="logo-container">
+                    <img src="darkgrid-logo.png" alt="Darkgrid Automation Logo" class="logo-img">
+                    <div class="logo-text">
+                        <span class="logo-dark">DARKGRID</span>
+                        <span class="logo-light">AUTOMATION</span>
+                    </div>
+                </div>
+                <p>Algorithmic trading solutions for modern markets. Institutional-grade technology for retail traders.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Products</h4>
+                <ul>
+                    <li><a href="#">GridMaster Pro</a></li>
+                    <li><a href="#">NightScalper</a></li>
+                    <li><a href="#">Market Sentinel</a></li>
+                    <li><a href="#">Arbitrage Pro</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#">Documentation</a></li>
+                    <li><a href="#">API Reference</a></li>
+                    <li><a href="#">Tutorials</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="careers.html">Careers</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="legal.html">Legal</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 Darkgrid Automation. All rights reserved.</p>
+            <div class="footer-bottom-links">
+                <a href="privacy-policy.html">Privacy Policy</a>
+                <a href="terms of service.html">Terms of Service</a>
+                <a href="cookie policy.html">Cookie Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Product data
+        const products = {
+            'GridMaster Pro': {
+                image: 'bot-gridmaster.jpg',
+                description: 'Advanced grid trading algorithm with dynamic level adjustment and risk management. Perfect for ranging markets with its intelligent grid spacing and auto-recovery system.',
+                return: 'Avg. Monthly: +8.2%',
+                risk: 'Risk Level: Medium',
+                session: 'Best Session: All Day',
+                price: 'Price: ₦149,500',
+                features: [
+                    'Dynamic grid spacing adjustment',
+                    'Smart trend detection',
+                    'Auto-lot sizing based on account balance',
+                    'Built-in news filter',
+                    'Multi-currency pair support'
+                ],
+                amount: '14950000'
+            },
+            'NightScalper': {
+                image: 'bot-scalper.jpg',
+                description: 'High-frequency scalper optimized for London/NY session overlap. Executes up to 50 trades per session with razor-thin stops and aggressive take-profit targets.',
+                return: 'Avg. Monthly: +12.5%',
+                risk: 'Risk Level: High',
+                session: 'Best Session: London/NY Overlap',
+                price: 'Price: ₦199,500',
+                features: [
+                    'Millisecond execution speed',
+                    'Adaptive stop-loss algorithm',
+                    'Session-specific trading templates',
+                    'Real-time volatility monitoring',
+                    'Auto-session detection'
+                ],
+                amount: '19950000'
+            },
+            'Market Sentinel': {
+                image: 'bot-sentinel.jpg',
+                description: 'Swing trading bot with AI-powered sentiment analysis and optimal position sizing. Ideal for traders who prefer fewer trades with higher risk-reward ratios.',
+                return: 'Avg. Monthly: +5.8%',
+                risk: 'Risk Level: Low',
+                session: 'Best Session: Daily Close/Open',
+                price: 'Price: ₦124,500',
+                features: [
+                    'AI sentiment analysis',
+                    'Multi-timeframe confirmation',
+                    'Automatic position sizing',
+                    'Weekend gap protection',
+                    'Trend strength indicators'
+                ],
+                amount: '12450000'
+            },
+            'Arbitrage Pro': {
+                image: 'bot-arbitrage.jpg',
+                description: 'Multi-broker arbitrage system that exploits price differences between brokers with latency optimization and automatic spread capture technology.',
+                return: 'Avg. Monthly: +9.4%',
+                risk: 'Risk Level: Medium',
+                session: 'Best Session: All Sessions',
+                price: 'Price: ₦299,500',
+                features: [
+                    'Multi-broker connectivity',
+                    'Latency optimization',
+                    'Spread difference alerts',
+                    'Auto-hedging capability',
+                    'Broker performance analytics'
+                ],
+                amount: '29950000'
+            }
+        };
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+            mobileMenuBtn.innerHTML = mainNav.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                mainNav.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // Header scroll effect
+        const mainHeader = document.getElementById('mainHeader');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                mainHeader.classList.add('scrolled');
+            } else {
+                mainHeader.classList.remove('scrolled');
+            }
+        });
+
+        // FAQ Accordion
+        const faqQuestions = document.querySelectorAll('.faq-question');
+        faqQuestions.forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                const icon = question.querySelector('i');
+                
+                answer.classList.toggle('active');
+                icon.classList.toggle('fa-chevron-down');
+                icon.classList.toggle('fa-chevron-up');
+            });
+        });
+
+        // Product Details Modal
+        function showProductDetails(productName) {
+            const product = products[productName];
+            if (!product) return;
+            
+            document.getElementById('modalProductName').textContent = productName;
+            document.getElementById('modalProductImage').src = product.image;
+            document.getElementById('modalProductDescription').textContent = product.description;
+            document.getElementById('modalProductReturn').textContent = product.return;
+            document.getElementById('modalProductRisk').textContent = product.risk;
+            document.getElementById('modalProductSession').textContent = product.session;
+            document.getElementById('modalProductPrice').textContent = product.price;
+            
+            const featuresList = document.getElementById('modalProductFeatures');
+            featuresList.innerHTML = '';
+            product.features.forEach(feature => {
+                const li = document.createElement('li');
+                li.textContent = feature;
+                featuresList.appendChild(li);
+            });
+            
+            // Set up payment button in modal
+            const payButton = document.getElementById('modalPayButton');
+            payButton.setAttribute('data-product', productName);
+            payButton.setAttribute('data-amount', product.amount);
+            payButton.setAttribute('data-email', '');
+            
+            document.getElementById('productDetailsModal').style.display = 'block';
+        }
+
+        function closeProductModal() {
+            document.getElementById('productDetailsModal').style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target == document.getElementById('productDetailsModal')) {
+                closeProductModal();
+            }
+        }
+
+        // Payment Flow
+        const paystackButtons = document.querySelectorAll('.paystack-btn');
+        const emailModal = document.getElementById('emailModal');
+        const closeModal = document.querySelector('.close-modal');
+        const emailForm = document.getElementById('emailForm');
+        
+        let currentProduct = null;
+        let currentAmount = null;
+
+        paystackButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation(); // Prevent triggering the card click event
+                
+                currentProduct = this.getAttribute('data-product');
+                currentAmount = this.getAttribute('data-amount');
+                
+                // Show email collection modal
+                emailModal.style.display = "block";
+            });
+        });
+
+        // Handle email submission
+        emailForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('customerEmail').value;
+            
+            if(email) {
+                emailModal.style.display = "none";
+                initializePayment(email);
+            }
+        });
+
+        // Close modal
+        closeModal.addEventListener('click', () => {
+            emailModal.style.display = "none";
+        });
+        
+        window.addEventListener('click', (e) => {
+            if(e.target == emailModal) {
+                emailModal.style.display = "none";
+            }
+        });
+
+        // Initialize Paystack payment
+        function initializePayment(email) {
+            const handler = PaystackPop.setup({
+                key: 'pk_live_2380f9bf4d94c6d3325f5ac8840459e4efb5d0cf', // Your public key
+                email: email,
+                amount: currentAmount,
+                currency: 'NGN',
+                ref: 'DG-' + Math.floor((Math.random() * 1000000000) + 1),
+                metadata: {
+                    product: currentProduct,
+                    customer_email: email
+                },
+                callback: function(response) {
+                    // On successful payment
+                    showPaymentStatus('success', 'Payment complete! Redirecting to download page...');
+                    
+                    // In production, verify payment on your server first
+                    setTimeout(() => {
+                        window.location.href = 'download.html?product=' + 
+                            encodeURIComponent(currentProduct) + 
+                            '&txn_ref=' + response.reference +
+                            '&email=' + encodeURIComponent(email);
+                    }, 2000);
+                },
+                onClose: function() {
+                    showPaymentStatus('info', 'Payment window closed. You can try again anytime.');
+                }
+            });
+            handler.openIframe();
+        }
+
+        // Show payment status messages
+        function showPaymentStatus(type, message) {
+            const statusDiv = document.getElementById('paymentStatus');
+            statusDiv.style.display = 'block';
+            statusDiv.className = 'payment-status payment-' + type;
+            statusDiv.innerHTML = message;
+            
+            setTimeout(() => {
+                statusDiv.style.display = 'none';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <title>Darkgrid Automation - Legal</title>
+    <style>
+        /* Base Styles (Mobile First) */
+        :root {
+            --bg-dark: #121212;
+            --bg-darker: #0a0a0a;
+            --text-light: #f5f5f5;
+            --text-muted: #aaaaaa;
+            --teal-accent: #20c9b6;
+            --teal-dark: rgb(26, 155, 138);
+            --red-accent: #e63946;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-top: 70px;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--bg-darker);
+            padding: 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid #333;
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            padding: 0.8rem 1rem;
+            backdrop-filter: blur(10px);
+            background-color: rgba(10, 10, 10, 0.95);
+            justify-content: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: absolute;
+            left: 1.5rem;
+        }
+
+        .logo-img {
+            height: 40px;
+            width: auto;
+            transition: var(--transition);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .logo-dark {
+            color: var(--teal-accent);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .logo-light {
+            color: var(--text-light);
+            font-size: 0.8rem;
+        }
+
+        /* Mobile Menu Button */
+        .mobile-menu-btn {
+            display: block;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 1001;
+            position: absolute;
+            right: 1rem;
+        }
+
+        nav {
+            display: none;
+            flex-direction: column;
+            position: fixed;
+            top: 70px;
+            left: 0;
+            width: 100%;
+            background-color: var(--bg-darker);
+            padding: 1rem;
+            border-bottom: 1px solid #333;
+            transform: translateY(-150%);
+            transition: transform 0.3s ease-in-out;
+            z-index: 999;
+        }
+
+        nav.active {
+            display: flex;
+            transform: translateY(0);
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #333;
+            transition: var(--transition);
+        }
+
+        nav a.active {
+            color: var(--teal-accent);
+            font-weight: 600;
+        }
+
+        /* Legal Content */
+        .legal-container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .legal-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .legal-header h1 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--teal-accent);
+        }
+
+        .legal-header p {
+            color: var(--text-muted);
+        }
+
+        .legal-content {
+            background-color: var(--bg-darker);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            border: 1px solid #333;
+        }
+
+        .legal-section {
+            margin-bottom: 2rem;
+        }
+
+        .legal-section h2 {
+            color: var(--teal-accent);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .legal-section h3 {
+            color: var(--text-light);
+            margin: 1.5rem 0 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        .legal-section p {
+            margin-bottom: 1rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        .legal-section ul {
+            margin: 1rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .legal-section li {
+            color: var(--text-muted);
+            margin-bottom: 0.8rem;
+            line-height: 1.6;
+        }
+
+        .legal-section a {
+            color: var(--teal-accent);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .legal-section a:hover {
+            color: var(--teal-dark);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--bg-darker);
+            padding: 3rem 1rem;
+            border-top: 1px solid #333;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .footer-logo .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-logo p {
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer-social a {
+            color: var(--text-light);
+            font-size: 1.2rem;
+            transition: color 0.3s;
+            padding: 0.5rem;
+        }
+
+        .footer-social a:hover {
+            color: var(--teal-accent);
+        }
+
+        .footer-links h4 {
+            color: var(--teal-accent);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+            display: block;
+            padding: 0.3rem 0;
+        }
+
+        .footer-links a:hover {
+            color: var(--teal-accent);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #333;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-bottom-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+            padding: 0.3rem 0;
+        }
+
+        .footer-bottom-links a:hover {
+            color: var(--teal-accent);
+        }
+
+        /* Responsive Design */
+        @media (min-width: 576px) {
+            body {
+                padding-top: 80px;
+            }
+
+            header {
+                padding: 1rem 1.5rem;
+            }
+
+            .logo-img {
+                height: 45px;
+            }
+
+            .logo-dark {
+                font-size: 1.3rem;
+            }
+
+            .logo-light {
+                font-size: 0.85rem;
+            }
+
+            .legal-container {
+                margin: 3rem auto;
+            }
+
+            .legal-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 768px) {
+            .mobile-menu-btn {
+                display: none;
+            }
+
+            nav {
+                display: flex;
+                position: static;
+                flex-direction: row;
+                width: auto;
+                background-color: transparent;
+                padding: 0;
+                border-bottom: none;
+                transform: none;
+                margin: 0 auto;
+            }
+
+            nav a {
+                padding: 0.5rem 1rem;
+                border-bottom: none;
+                font-size: 0.9rem;
+            }
+
+            .legal-content {
+                padding: 3rem;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .footer-content {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .footer-content {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header id="mainHeader">
+        <div class="logo-container">
+            <img src="darkgrid-logo.png" alt="Darkgrid Automation Logo" class="logo-img">
+            <div class="logo-text">
+                <span class="logo-dark">DARKGRID</span>
+                <span class="logo-light">AUTOMATION</span>
+            </div>
+        </div>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <nav id="mainNav">
+            <a href="index.html">Home</a>
+            <a href="product.html">Products</a>
+            <a href="features.html">Features</a>
+            <a href="performance.html">Performance</a>
+            <a href="about.html">About</a>
+            <a href="careers.html">Careers</a>
+            <a href="contact.html">Contact</a>
+            <a href="legal.html" class="active">Legal</a>
+        </nav>
+    </header>
+
+    <!-- Legal Content -->
+    <main class="legal-container">
+        <div class="legal-header">
+            <h1>Legal Information</h1>
+            <p>Last updated: May 15, 2024</p>
+        </div>
+
+        <div class="legal-content">
+            <div class="legal-section">
+                <h2>Company Information</h2>
+                <p>Darkgrid Automation is a registered financial technology company specializing in algorithmic trading solutions.</p>
+                
+                <h3>Registered Address:</h3>
+                <p>123 Tech Street<br>
+                Victoria Island<br>
+                Lagos, Nigeria</p>
+                
+                <h3>Registration Number:</h3>
+                <p>RC 1234567</p>
+                
+                <h3>Tax Identification Number (TIN):</h3>
+                <p>123-456-789</p>
+            </div>
+
+            <div class="legal-section">
+                <h2>Regulatory Compliance</h2>
+                <p>Darkgrid Automation operates in compliance with applicable financial regulations in Nigeria. Our products are designed as tools for traders and do not constitute financial advice or portfolio management services.</p>
+                
+                <h3>Important Disclosures:</h3>
+                <ul>
+                    <li>Our trading bots are software tools only - we do not manage client funds</li>
+                    <li>Past performance is not indicative of future results</li>
+                    <li>Trading financial instruments carries risk of loss</li>
+                    <li>Users are responsible for their own trading decisions</li>
+                </ul>
+            </div>
+
+            <div class="legal-section">
+                <h2>Intellectual Property</h2>
+                <p>All content on this website, including text, graphics, logos, and software, is the property of Darkgrid Automation or its licensors and is protected by copyright and intellectual property laws.</p>
+                
+                <h3>Trademarks:</h3>
+                <p>"Darkgrid Automation", "GridMaster Pro", "NightScalper", "Market Sentinel", and "Arbitrage Pro" are trademarks of Darkgrid Automation.</p>
+                
+                <h3>License Agreements:</h3>
+                <p>All our trading bots are licensed, not sold. By purchasing our products, you agree to our <a href="terms-of-service.html">Terms of Service</a> and <a href="license-agreement.html">End User License Agreement</a>.</p>
+            </div>
+
+            <div class="legal-section">
+                <h2>Risk Disclosure</h2>
+                <p>Trading foreign exchange, CFDs, cryptocurrencies, and other financial instruments carries a high level of risk and may not be suitable for all investors. Before deciding to trade, you should carefully consider your investment objectives, level of experience, and risk appetite.</p>
+                
+                <h3>Key Risks Include:</h3>
+                <ul>
+                    <li>Leverage can work against you as well as for you</li>
+                    <li>Market volatility may result in rapid price movements</li>
+                    <li>Technical issues may affect trade execution</li>
+                    <li>Regulatory changes may impact trading conditions</li>
+                </ul>
+                
+                <p>You could sustain a loss of some or all of your initial investment and should not invest money that you cannot afford to lose.</p>
+            </div>
+
+            <div class="legal-section">
+                <h2>Legal Documents</h2>
+                <p>For more detailed information, please review our comprehensive legal documents:</p>
+                
+                <ul>
+                    <li><a href="terms-of-service.html">Terms of Service</a> - Governs use of our website and services</li>
+                    <li><a href="privacy-policy.html">Privacy Policy</a> - Explains how we handle your personal data</li>
+                    <li><a href="cookie-policy.html">Cookie Policy</a> - Details our use of cookies and tracking technologies</li>
+                    <li><a href="refund-policy.html">Refund Policy</a> - Outlines our money-back guarantee terms</li>
+                    <li><a href="license-agreement.html">License Agreement</a> - Terms for using our trading software</li>
+                </ul>
+            </div>
+
+            <div class="legal-section">
+                <h2>Contact Information</h2>
+                <p>For any legal inquiries or notices, please contact our legal department:</p>
+                
+                <h3>Email:</h3>
+                <p><a href="mailto:legal@darkgridautomation.com">legal@darkgridautomation.com</a></p>
+                
+                <h3>Mail:</h3>
+                <p>Legal Department<br>
+                Darkgrid Automation<br>
+                123 Tech Street<br>
+                Victoria Island<br>
+                Lagos, Nigeria</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <div class="logo-container">
+                    <img src="darkgrid-logo.png" alt="Darkgrid Automation Logo" class="logo-img">
+                    <div class="logo-text">
+                        <span class="logo-dark">DARKGRID</span>
+                        <span class="logo-light">AUTOMATION</span>
+                    </div>
+                </div>
+                <p>Algorithmic trading solutions for modern markets. Institutional-grade technology for retail traders.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Products</h4>
+                <ul>
+                    <li><a href="#">GridMaster Pro</a></li>
+                    <li><a href="#">NightScalper</a></li>
+                    <li><a href="#">Market Sentinel</a></li>
+                    <li><a href="#">Arbitrage Pro</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#">Documentation</a></li>
+                    <li><a href="#">API Reference</a></li>
+                    <li><a href="#">Tutorials</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="careers.html">Careers</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="legal.html">Legal</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 Darkgrid Automation. All rights reserved.</p>
+            <div class="footer-bottom-links">
+                <a href="privacy-policy.html">Privacy Policy</a>
+                <a href="terms of service.html">Terms of Service</a>
+                <a href="cookie policy.html">Cookie Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+            mobileMenuBtn.innerHTML = mainNav.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                mainNav.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // Header scroll effect
+        const mainHeader = document.getElementById('mainHeader');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                mainHeader.classList.add('scrolled');
+            } else {
+                mainHeader.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>

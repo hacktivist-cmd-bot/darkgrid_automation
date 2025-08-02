@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <title>Darkgrid Automation - Institutional-Grade Trading Bots</title>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img src="darkgrid-logo.png" alt="Darkgrid Automation Logo" class="logo-img">
+            <div class="logo-text">
+                <span class="logo-dark" style="color: rgb(26, 155, 138);">DARKGRID</span>
+                <span class="logo-light" style="color: white;">AUTOMATION</span>
+            </div>
+        </div>
+
+        <div class="hamburger">
+            <i class="fas fa-bars"></i>
+        </div>
+
+        <nav>
+            <a href="#" class="active">Home</a>
+            <a href="product.html">Products</a>
+            <a href="features.html">Features</a>
+            <a href="performance.html">Performance</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <section class="home">
+        <div class="home-img">
+            <img src="trading-dashboard-teal.jpg" alt="Darkgrid Trading Interface">
+            <div class="profit-badge">
+                <span>+12.7%</span>
+                <small>Last Month</small>
+            </div>
+        </div>
+        <div class="home-content">
+            <h1>Algorithmic Trading <span>Perfected</span></h1>
+            <h3 class="typing-text">We Provide <span id="typing"></span></h3>
+            <p>Darkgrid Automation delivers institutional-grade trading algorithms to retail traders. Our systems analyze market microstructure to execute trades with precision unavailable to human traders, 24 hours a day across all major forex pairs.</p>
+            
+            <div class="social-icons">
+                <a href="#" class="social-link"><i class="fab fa-telegram"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-discord"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+            </div>
+            
+            <div class="key-stats">
+                <div class="stat-item">
+                    <span class="stat-value">99.8%</span>
+                    <span class="stat-label">Uptime</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value">1:2</span>
+                    <span class="stat-label">Risk Ratio</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value">24/7</span>
+                    <span class="stat-label">Monitoring</span>
+                </div>
+            </div>
+            <a href="product.html" class="btn">Start Free Trial</a>
+        </div>
+    </section>
+
+    <script>
+        // Typing animation for trading features
+        const typingElement = document.getElementById('typing');
+        const phrases = [
+            "AI Trading Bots", 
+            "24/7 Market Analysis",
+            "Risk-Managed Strategies",
+            "Consistent Returns"
+        ];
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        
+        function type() {
+            const currentPhrase = phrases[phraseIndex];
+            
+            if (isDeleting) {
+                typingElement.textContent = currentPhrase.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingElement.textContent = currentPhrase.substring(0, charIndex + 1);
+                charIndex++;
+            }
+            
+            if (!isDeleting && charIndex === currentPhrase.length) {
+                isDeleting = true;
+                setTimeout(type, 1500);
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                setTimeout(type, 500);
+            } else {
+                setTimeout(type, isDeleting ? 50 : 100);
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', type);
+
+        // Mobile menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        const nav = document.querySelector('nav');
+        
+        hamburger.addEventListener('click', () => {
+            nav.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

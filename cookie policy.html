@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <title>Darkgrid Automation - Cookie Policy</title>
+    <style>
+        /* Base Styles (Mobile First) */
+        :root {
+            --bg-dark: #121212;
+            --bg-darker: #0a0a0a;
+            --text-light: #f5f5f5;
+            --text-muted: #aaaaaa;
+            --teal-accent: #20c9b6;
+            --teal-dark: rgb(26, 155, 138);
+            --red-accent: #e63946;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-top: 70px;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--bg-darker);
+            padding: 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid #333;
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            padding: 0.8rem 1rem;
+            backdrop-filter: blur(10px);
+            background-color: rgba(10, 10, 10, 0.95);
+            justify-content: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: absolute;
+            left: 1.5rem;
+        }
+
+        .logo-img {
+            height: 40px;
+            width: auto;
+            transition: var(--transition);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .logo-dark {
+            color: var(--teal-accent);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .logo-light {
+            color: var(--text-light);
+            font-size: 0.8rem;
+        }
+
+        /* Mobile Menu Button */
+        .mobile-menu-btn {
+            display: block;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 1001;
+            position: absolute;
+            right: 1rem;
+        }
+
+        nav {
+            display: none;
+            flex-direction: column;
+            position: fixed;
+            top: 70px;
+            left: 0;
+            width: 100%;
+            background-color: var(--bg-darker);
+            padding: 1rem;
+            border-bottom: 1px solid #333;
+            transform: translateY(-150%);
+            transition: transform 0.3s ease-in-out;
+            z-index: 999;
+        }
+
+        nav.active {
+            display: flex;
+            transform: translateY(0);
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #333;
+            transition: var(--transition);
+        }
+
+        nav a.active {
+            color: var(--teal-accent);
+            font-weight: 600;
+        }
+
+        /* Policy Content */
+        .policy-container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .policy-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .policy-header h1 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--teal-accent);
+        }
+
+        .policy-header p {
+            color: var(--text-muted);
+        }
+
+        .policy-content {
+            background-color: var(--bg-darker);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            border: 1px solid #333;
+        }
+
+        .policy-section {
+            margin-bottom: 2rem;
+        }
+
+        .policy-section h2 {
+            color: var(--teal-accent);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .policy-section h3 {
+            color: var(--text-light);
+            margin: 1.5rem 0 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        .policy-section p {
+            margin-bottom: 1rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        .policy-section ul {
+            margin: 1rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .policy-section li {
+            color: var(--text-muted);
+            margin-bottom: 0.8rem;
+            line-height: 1.6;
+        }
+
+        .cookie-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+
+        .cookie-table th, .cookie-table td {
+            padding: 0.8rem;
+            text-align: left;
+            border-bottom: 1px solid #333;
+        }
+
+        .cookie-table th {
+            background-color: #1a1a1a;
+            color: var(--teal-accent);
+        }
+
+        .last-updated {
+            text-align: center;
+            margin-top: 2rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--bg-darker);
+            padding: 3rem 1rem;
+            border-top: 1px solid #333;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .footer-logo .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-logo p {
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer-social a {
+            color: var(--text-light);
+            font-size: 1.2rem;
+            transition: color 0.3s;
+            padding: 0.5rem;
+        }
+
+        .footer-social a:hover {
+            color: var(--teal-accent);
+        }
+
+        .footer-links h4 {
+            color: var(--teal-accent);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+            display: block;
+            padding: 0.3rem 0;
+        }
+
+        .footer-links a:hover {
+            color: var(--teal-accent);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #333;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-bottom-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+            padding: 0.3rem 0;
+        }
+
+        .footer-bottom-links a:hover {
+            color: var(--teal-accent);
+        }
+
+        /* Responsive Design */
+        @media (min-width: 576px) {
+            body {
+                padding-top: 80px;
+            }
+
+            header {
+                padding: 1rem 1.5rem;
+            }
+
+            .logo-img {
+                height: 45px;
+            }
+
+            .logo-dark {
+                font-size: 1.3rem;
+            }
+
+            .logo-light {
+                font-size: 0.85rem;
+            }
+
+            .policy-container {
+                margin: 3rem auto;
+            }
+
+            .policy-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 768px) {
+            .mobile-menu-btn {
+                display: none;
+            }
+
+            nav {
+                display: flex;
+                position: static;
+                flex-direction: row;
+                width: auto;
+                background-color: transparent;
+                padding: 0;
+                border-bottom: none;
+                transform: none;
+                margin: 0 auto;
+            }
+
+            nav a {
+                padding: 0.5rem 1rem;
+                border-bottom: none;
+                font-size: 0.9rem;
+            }
+
+            .policy-content {
+                padding: 3rem;
+            }
+
+            .cookie-table {
+                min-width: 600px;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .footer-content {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .footer-content {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header id="mainHeader">
+        <div class="logo-container">
+            <img src="darkgrid-logo.png" alt="Darkgrid Automation Logo" class="logo-img">
+            <div class="logo-text">
+                <span class="logo-dark">DARKGRID</span>
+                <span class="logo-light">AUTOMATION</span>
+            </div>
+        </div>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <nav id="mainNav">
+            <a href="index.html">Home</a>
+            <a href="product.html">Products</a>
+            <a href="features.html">Features</a>
+            <a href="performance.html">Performance</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Policy Content -->
+    <main class="policy-container">
+        <div class="policy-header">
+            <h1>Cookie Policy</h1>
+            <p>Last updated: May 15, 2024</p>
+        </div>
+
+        <div class="policy-content">
+            <div class="policy-section">
+                <p>This Cookie Policy explains how Darkgrid Automation ("we", "us", or "our") uses cookies and similar technologies when you visit our website or use our services. By using our website, you consent to the use of cookies in accordance with this policy.</p>
+            </div>
+
+            <div class="policy-section">
+                <h2>1. What Are Cookies?</h2>
+                <p>Cookies are small text files that are placed on your computer or mobile device when you visit a website. They are widely used to make websites work more efficiently, as well as to provide information to the website owners.</p>
+            </div>
+
+            <div class="policy-section">
+                <h2>2. How We Use Cookies</h2>
+                <p>We use cookies for several purposes:</p>
+                <ul>
+                    <li>To enable certain functions of our website</li>
+                    <li>To provide analytics about how visitors use our site</li>
+                    <li>To store your preferences</li>
+                    <li>To enable advertisements delivery, including behavioral advertising</li>
+                    <li>To improve the user experience</li>
+                </ul>
+            </div>
+
+            <div class="policy-section">
+                <h2>3. Types of Cookies We Use</h2>
+                <table class="cookie-table">
+                    <thead>
+                        <tr>
+                            <th>Type of Cookie</th>
+                            <th>Purpose</th>
+                            <th>Duration</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Essential Cookies</td>
+                            <td>These cookies are necessary for the website to function and cannot be switched off. They are usually only set in response to actions made by you such as logging in or filling in forms.</td>
+                            <td>Session or persistent</td>
+                        </tr>
+                        <tr>
+                            <td>Performance Cookies</td>
+                            <td>These cookies allow us to count visits and traffic sources so we can measure and improve the performance of our site.</td>
+                            <td>Persistent (1-2 years)</td>
+                        </tr>
+                        <tr>
+                            <td>Functional Cookies</td>
+                            <td>These cookies enable the website to provide enhanced functionality and personalization.</td>
+                            <td>Persistent (up to 1 year)</td>
+                        </tr>
+                        <tr>
+                            <td>Targeting Cookies</td>
+                            <td>These cookies may be set through our site by our advertising partners to build a profile of your interests.</td>
+                            <td>Persistent (up to 1 year)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="policy-section">
+                <h2>4. Third-Party Cookies</h2>
+                <p>We may also use various third-party cookies to report usage statistics of our website, deliver advertisements, and so on. These include:</p>
+                <ul>
+                    <li><strong>Google Analytics:</strong> To understand how visitors engage with our website</li>
+                    <li><strong>Facebook Pixel:</strong> To measure the effectiveness of our advertising</li>
+                    <li><strong>Hotjar:</strong> To better understand our users' needs and optimize our service</li>
+                    <li><strong>Paystack:</strong> To process payments securely</li>
+                </ul>
+            </div>
+
+            <div class="policy-section">
+                <h2>5. Managing Cookies</h2>
+                <p>You can control and/or delete cookies as you wish. You can delete all cookies that are already on your computer and you can set most browsers to prevent them from being placed. However, if you do this, you may have to manually adjust some preferences every time you visit a site and some services and functionalities may not work.</p>
+                <p>Most web browsers allow some control of most cookies through the browser settings. To find out more about cookies, including how to see what cookies have been set and how to manage and delete them, visit <a href="https://www.aboutcookies.org" target="_blank" style="color: var(--teal-accent);">www.aboutcookies.org</a> or <a href="https://www.allaboutcookies.org" target="_blank" style="color: var(--teal-accent);">www.allaboutcookies.org</a>.</p>
+                <h3>Browser-Specific Instructions:</h3>
+                <ul>
+                    <li><a href="https://support.google.com/chrome/answer/95647" target="_blank" style="color: var(--teal-accent);">Google Chrome</a></li>
+                    <li><a href="https://support.mozilla.org/en-US/kb/enable-and-disable-cookies-website-preferences" target="_blank" style="color: var(--teal-accent);">Mozilla Firefox</a></li>
+                    <li><a href="https://support.microsoft.com/en-us/help/17442/windows-internet-explorer-delete-manage-cookies" target="_blank" style="color: var(--teal-accent);">Internet Explorer</a></li>
+                    <li><a href="https://support.apple.com/guide/safari/manage-cookies-and-website-data-sfri11471/mac" target="_blank" style="color: var(--teal-accent);">Safari</a></li>
+                    <li><a href="https://support.microsoft.com/en-us/help/4027947/windows-delete-cookies" target="_blank" style="color: var(--teal-accent);">Microsoft Edge</a></li>
+                </ul>
+            </div>
+
+            <div class="policy-section">
+                <h2>6. Changes to This Cookie Policy</h2>
+                <p>We may update this Cookie Policy from time to time to reflect changes in technology, legislation, or our data use practices. We will notify you of any material changes by posting the new policy on our website with a new "Last updated" date.</p>
+            </div>
+
+            <div class="policy-section">
+                <h2>7. Contact Us</h2>
+                <p>If you have any questions about our use of cookies, please contact us:</p>
+                <ul>
+                    <li>By email: privacy@darkgridautomation.com</li>
+                    <li>By visiting our contact page</li>
+                    <li>By mail: Darkgrid Automation, 123 Tech Street, Lagos, Nigeria</li>
+                </ul>
+            </div>
+
+            <div class="last-updated">
+                <p>This Cookie Policy was last updated on May 15, 2024.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <div class="logo-container">
+                    <img src="darkgrid-logo.png" alt="Darkgrid Automation Logo" class="logo-img">
+                    <div class="logo-text">
+                        <span class="logo-dark">DARKGRID</span>
+                        <span class="logo-light">AUTOMATION</span>
+                    </div>
+                </div>
+                <p>Algorithmic trading solutions for modern markets. Institutional-grade technology for retail traders.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Products</h4>
+                <ul>
+                    <li><a href="#">GridMaster Pro</a></li>
+                    <li><a href="#">NightScalper</a></li>
+                    <li><a href="#">Market Sentinel</a></li>
+                    <li><a href="#">Arbitrage Pro</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#">Documentation</a></li>
+                    <li><a href="#">API Reference</a></li>
+                    <li><a href="#">Tutorials</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Company</h4>
+                <ul>
+                   <li><a href="about.html">About Us</a></li>
+                    <li><a href="careers.html">Careers</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="legal.html">Legal</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 Darkgrid Automation. All rights reserved.</p>
+            <div class="footer-bottom-links">
+                <a href="privacy-policy.html">Privacy Policy</a>
+                <a href="terms of service.html">Terms of Service</a>
+                <a href="cookie policy.html">Cookie Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+            mobileMenuBtn.innerHTML = mainNav.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                mainNav.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // Header scroll effect
+        const mainHeader = document.getElementById('mainHeader');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                mainHeader.classList.add('scrolled');
+            } else {
+                mainHeader.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>

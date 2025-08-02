@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <title>Darkgrid Automation - Careers</title>
+    <style>
+        /* Base Styles (Mobile First) */
+        :root {
+            --bg-dark: #121212;
+            --bg-darker: #0a0a0a;
+            --text-light: #f5f5f5;
+            --text-muted: #aaaaaa;
+            --teal-accent: #20c9b6;
+            --teal-dark: rgb(26, 155, 138);
+            --red-accent: #e63946;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-top: 70px;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--bg-darker);
+            padding: 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid #333;
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            padding: 0.8rem 1rem;
+            backdrop-filter: blur(10px);
+            background-color: rgba(10, 10, 10, 0.95);
+            justify-content: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: absolute;
+            left: 1.5rem;
+        }
+
+        .logo-img {
+            height: 40px;
+            width: auto;
+            transition: var(--transition);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .logo-dark {
+            color: var(--teal-accent);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .logo-light {
+            color: var(--text-light);
+            font-size: 0.8rem;
+        }
+
+        /* Mobile Menu Button */
+        .mobile-menu-btn {
+            display: block;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 1001;
+            position: absolute;
+            right: 1rem;
+        }
+
+        nav {
+            display: none;
+            flex-direction: column;
+            position: fixed;
+            top: 70px;
+            left: 0;
+            width: 100%;
+            background-color: var(--bg-darker);
+            padding: 1rem;
+            border-bottom: 1px solid #333;
+            transform: translateY(-150%);
+            transition: transform 0.3s ease-in-out;
+            z-index: 999;
+        }
+
+        nav.active {
+            display: flex;
+            transform: translateY(0);
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #333;
+            transition: var(--transition);
+        }
+
+        nav a.active {
+            color: var(--teal-accent);
+            font-weight: 600;
+        }
+
+        /* Main Content */
+        .careers {
+            padding: 2rem 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .section-header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+
+        .section-header h1 span {
+            color: var(--teal-accent);
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* Careers Intro */
+        .careers-intro {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .careers-intro h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--teal-accent);
+        }
+
+        .careers-intro p {
+            color: var(--text-muted);
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            line-height: 1.7;
+        }
+
+        /* Benefits */
+        .benefits {
+            margin-bottom: 3rem;
+        }
+
+        .benefits h2 {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: var(--teal-accent);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .benefit-card {
+            background-color: var(--bg-darker);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            border: 1px solid #333;
+            transition: var(--transition);
+        }
+
+        .benefit-card:hover {
+            border-color: var(--teal-accent);
+            transform: translateY(-5px);
+        }
+
+        .benefit-card i {
+            font-size: 2rem;
+            color: var(--teal-accent);
+            margin-bottom: 1rem;
+        }
+
+        .benefit-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .benefit-card p {
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* Open Positions */
+        .positions {
+            margin-bottom: 3rem;
+        }
+
+        .positions h2 {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: var(--teal-accent);
+        }
+
+        .position-card {
+            background-color: var(--bg-darker);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            border: 1px solid #333;
+            margin-bottom: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .position-card:hover {
+            border-color: var(--teal-accent);
+        }
+
+        .position-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            color: var(--teal-accent);
+        }
+
+        .position-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            color: var(--text-muted);
+        }
+
+        .position-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .position-meta i {
+            color: var(--teal-accent);
+        }
+
+        .position-card p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .position-card .btn {
+            display: inline-block;
+            background-color: var(--teal-accent);
+            color: var(--bg-darker);
+            padding: 0.8rem 1.5rem;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .position-card .btn:hover {
+            background-color: var(--teal-dark);
+        }
+
+        /* Application Form */
+        .application-form {
+            background-color: var(--bg-darker);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            border: 1px solid #333;
+            margin-top: 3rem;
+        }
+
+        .application-form h2 {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: var(--teal-accent);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border-radius: var(--border-radius);
+            border: 1px solid #333;
+            background-color: #1a1a1a;
+            color: var(--text-light);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+        }
+
+        .form-submit {
+            text-align: center;
+        }
+
+        .form-submit button {
+            background-color: var(--teal-accent);
+            color: var(--bg-darker);
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .form-submit button:hover {
+            background-color: var(--teal-dark);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--bg-darker);
+            padding: 3rem 1rem;
+            border-top: 1px solid #333;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .footer-logo .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-logo p {
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer-social a {
+            color: var(--text-light);
+            font-size: 1.2rem;
+            transition: color 0.3s;
+            padding: 0.5rem;
+        }
+
+        .footer-social a:hover {
+            color: var(--teal-accent);
+        }
+
+        .footer-links h4 {
+            color: var(--teal-accent);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+            display: block;
+            padding: 0.3rem 0;
+        }
+
+        .footer-links a:hover {
+            color: var(--teal-accent);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #333;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-bottom-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+            padding: 0.3rem 0;
+        }
+
+        .footer-bottom-links a:hover {
+            color: var(--teal-accent);
+        }
+
+        /* Responsive Design */
+        @media (min-width: 576px) {
+            body {
+                padding-top: 80px;
+            }
+
+            header {
+                padding: 1rem 1.5rem;
+            }
+
+            .logo-img {
+                height: 45px;
+            }
+
+            .logo-dark {
+                font-size: 1.3rem;
+            }
+
+            .logo-light {
+                font-size: 0.85rem;
+            }
+
+            .careers {
+                padding: 2.5rem 1.5rem;
+            }
+
+            .section-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .benefits-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 768px) {
+            .mobile-menu-btn {
+                display: none;
+            }
+
+            nav {
+                display: flex;
+                position: static;
+                flex-direction: row;
+                width: auto;
+                background-color: transparent;
+                padding: 0;
+                border-bottom: none;
+                transform: none;
+                margin: 0 auto;
+            }
+
+            nav a {
+                padding: 0.5rem 1rem;
+                border-bottom: none;
+                font-size: 0.9rem;
+            }
+
+            .careers {
+                padding: 3rem 2rem;
+            }
+
+            .application-form {
+                padding: 3rem;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .benefits-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .footer-content {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header id="mainHeader">
+        <div class="logo-container">
+            <img src="darkgrid-logo.png" alt="Darkgrid Automation Logo" class="logo-img">
+            <div class="logo-text">
+                <span class="logo-dark">DARKGRID</span>
+                <span class="logo-light">AUTOMATION</span>
+            </div>
+        </div>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <nav id="mainNav">
+            <a href="index.html">Home</a>
+            <a href="product.html">Products</a>
+            <a href="features.html">Features</a>
+            <a href="performance.html">Performance</a>
+            <a href="about.html">About</a>
+            <a href="careers.html" class="active">Careers</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Careers Content -->
+    <main class="careers">
+        <div class="section-header">
+            <h1>Join Our <span>Team</span></h1>
+            <p>Help us build the future of algorithmic trading</p>
+        </div>
+
+        <div class="careers-intro">
+            <h2>Why Work at Darkgrid Automation?</h2>
+            <p>We're a team of passionate engineers, traders, and innovators building cutting-edge algorithmic trading solutions. At Darkgrid, you'll work on challenging problems that directly impact financial markets worldwide.</p>
+        </div>
+
+        <div class="benefits">
+            <h2>Our Benefits</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Competitive Compensation</h3>
+                    <p>We offer industry-leading salaries, performance bonuses, and equity options for exceptional contributors.</p>
+                </div>
+                <div class="benefit-card">
+                    <i class="fas fa-laptop-code"></i>
+                    <h3>Flexible Work</h3>
+                    <p>Choose to work remotely or from our Lagos office. We focus on results, not hours clocked.</p>
+                </div>
+                <div class="benefit-card">
+                    <i class="fas fa-brain"></i>
+                    <h3>Continuous Learning</h3>
+                    <p>Annual learning budget, conference attendance, and mentorship from industry experts.</p>
+                </div>
+                <div class="benefit-card">
+                    <i class="fas fa-heartbeat"></i>
+                    <h3>Health & Wellness</h3>
+                    <p>Comprehensive health insurance and wellness programs to keep you at your best.</p>
+                </div>
+                <div class="benefit-card">
+                    <i class="fas fa-globe"></i>
+                    <h3>Global Impact</h3>
+                    <p>Your work will power trading systems used by thousands across multiple continents.</p>
+                </div>
+                <div class="benefit-card">
+                    <i class="fas fa-rocket"></i>
+                    <h3>Cutting-Edge Tech</h3>
+                    <p>Work with the latest technologies in AI, machine learning, and high-frequency trading.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="positions">
+            <h2>Open Positions</h2>
+            
+            <div class="position-card">
+                <h3>Senior Algorithmic Trading Developer</h3>
+                <div class="position-meta">
+                    <span><i class="fas fa-map-marker-alt"></i> Lagos or Remote</span>
+                    <span><i class="fas fa-briefcase"></i> Full-time</span>
+                    <span><i class="fas fa-clock"></i> Posted 2 weeks ago</span>
+                </div>
+                <p>Design and implement high-performance trading algorithms for Forex and cryptocurrency markets. Work closely with our quant team to translate trading strategies into robust, low-latency systems.</p>
+                <a href="#apply" class="btn">Apply Now</a>
+            </div>
+            
+            <div class="position-card">
+                <h3>Machine Learning Engineer</h3>
+                <div class="position-meta">
+                    <span><i class="fas fa-map-marker-alt"></i> Lagos or Remote</span>
+                    <span><i class="fas fa-briefcase"></i> Full-time</span>
+                    <span><i class="fas fa-clock"></i> Posted 1 month ago</span>
+                </div>
+                <p>Develop and optimize machine learning models for market prediction, sentiment analysis, and risk management. Experience with time-series forecasting and reinforcement learning preferred.</p>
+                <a href="#apply" class="btn">Apply Now</a>
+            </div>
+            
+            <div class="position-card">
+                <h3>Frontend Developer (React)</h3>
+                <div class="position-meta">
+                    <span><i class="fas fa-map-marker-alt"></i> Lagos</span>
+                    <span><i class="fas fa-briefcase"></i> Full-time</span>
+                    <span><i class="fas fa-clock"></i> Posted 3 days ago</span>
+                </div>
+                <p>Build intuitive interfaces for our trading platform and analytics dashboards. Strong experience with React, TypeScript, and data visualization libraries required.</p>
+                <a href="#apply" class="btn">Apply Now</a>
+            </div>
+        </div>
+
+        <div class="application-form" id="apply">
+            <h2>Apply Now</h2>
+            <form id="careerForm">
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone">
+                </div>
+                
+                <div class="form-group">
+                    <label for="position">Position Applying For</label>
+                    <select id="position" name="position" required>
+                        <option value="">Select a position</option>
+                        <option value="Senior Algorithmic Trading Developer">Senior Algorithmic Trading Developer</option>
+                        <option value="Machine Learning Engineer">Machine Learning Engineer</option>
+                        <option value="Frontend Developer (React)">Frontend Developer (React)</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="resume">Resume/CV</label>
+                    <input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="coverLetter">Cover Letter</label>
+                    <textarea id="coverLetter" name="coverLetter" placeholder="Tell us why you'd be a great fit for this role..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="portfolio">Portfolio/GitHub (Optional)</label>
+                    <input type="url" id="portfolio" name="portfolio" placeholder="https://">
+                </div>
+                
+                <div class="form-submit">
+                    <button type="submit">Submit Application</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <div class="logo-container">
+                    <img src="darkgrid-logo.png" alt="Darkgrid Automation Logo" class="logo-img">
+                    <div class="logo-text">
+                        <span class="logo-dark">DARKGRID</span>
+                        <span class="logo-light">AUTOMATION</span>
+                    </div>
+                </div>
+                <p>Algorithmic trading solutions for modern markets. Institutional-grade technology for retail traders.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Products</h4>
+                <ul>
+                    <li><a href="#">GridMaster Pro</a></li>
+                    <li><a href="#">NightScalper</a></li>
+                    <li><a href="#">Market Sentinel</a></li>
+                    <li><a href="#">Arbitrage Pro</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#">Documentation</a></li>
+                    <li><a href="#">API Reference</a></li>
+                    <li><a href="#">Tutorials</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Company</h4>
+                <ul>
+                   <li><a href="about.html">About Us</a></li>
+                    <li><a href="careers.html">Careers</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="legal.html">Legal</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 Darkgrid Automation. All rights reserved.</p>
+            <div class="footer-bottom-links">
+                <a href="privacy-policy.html">Privacy Policy</a>
+                <a href="terms of service.html">Terms of Service</a>
+                <a href="cookie policy.html">Cookie Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+            mobileMenuBtn.innerHTML = mainNav.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                mainNav.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // Header scroll effect
+        const mainHeader = document.getElementById('mainHeader');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                mainHeader.classList.add('scrolled');
+            } else {
+                mainHeader.classList.remove('scrolled');
+            }
+        });
+
+        // Form submission
+        document.getElementById('careerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your application! We will review your materials and get back to you soon.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
